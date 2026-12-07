@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Giscus from '../components/Giscus.astro';
 import { longDate, readingTime, readingTimeLabel, shortDate, tagUrl } from '../lib/format';
 
 export async function getStaticPaths() {
@@ -68,4 +69,6 @@ const minutes = readingTime(post.body);
       {post.data.tags.length > 0 && <a href={tagUrl(post.data.tags[0])}>#{post.data.tags[0]} {post.data.lang === 'en' ? 'more' : '더 보기'}</a>}
     </footer>
   </article>
+
+  <Giscus />
 </BaseLayout>

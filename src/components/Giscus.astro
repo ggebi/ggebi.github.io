@@ -1,0 +1,82 @@
+---
+/**
+ * giscus — GitHub Discussions 댓글·리액션.
+ *
+ * 마크다운 글 상세 페이지 본문 아래에 붙는다. (홈·목록·태그 페이지에는 붙이지 않는다.)
+ * `public/notes/<slug>/index.html` 독립 HTML 글에도 같은 설정이 들어가 있으니,
+ * 설정값을 바꿀 때는 양쪽을 함께 고쳐야 한다.
+ */
+const giscus = {
+  repo: 'ggebi/ggebi.github.io',
+  repoId: 'R_kgDOVyGKfw',
+  category: 'Announcements',
+  categoryId: 'DIC_kwDOVyGKf84DM67K',
+} as const;
+---
+
+<section class="talk" id="talk">
+  <h2 class="talk-title">이 글, 어땠나요?</h2>
+  <p class="talk-sub">
+    궁금한 점이나 틀린 부분은 GitHub 계정으로 남겨 주세요. 리액션만 눌러도 좋아요.
+  </p>
+  <div class="talk-box" id="giscus-box"></div>
+</section>
+
+<script define:vars={{ giscus }}>
+  /* giscus — GitHub Discussions 댓글·리액션.
+     사이트 테마(localStorage 'theme')에 맞춰 처음부터 다크/라이트로 열고,
+     헤더의 테마 토글을 누르면 postMessage 로 iframe 도 같이 따라간다. */
+  (function () {
+    var box = document.getElementById('giscus-box');
+    if (!box) return;
+    var root = document.documentElement;
+
+    function theme() {
+      return root.dataset.theme === 'dark' ? 'dark' : 'light';
+    }
+    function sync() {
+      var frame = box.querySelector('iframe.giscus-frame');
+      if (frame && frame.contentWindow) {
+        frame.contentWindow.postMessage(
+          { giscus: { setConfig: { theme: theme() } } },
+          'https://giscus.app'
+        );
+      }
+    }
+
+    var script = document.createElement('script');
+    script.src = 'https://giscus.app/client.js';
+    script.async = true;
+    script.crossOrigin = 'anonymous';
+    var attrs = {
+      'data-repo': giscus.repo,
+      'data-repo-id': giscus.repoId,
+      'data-category': giscus.category,
+      'data-category-id': giscus.categoryId,
+      'data-mapping': 'pathname',
+      'data-strict': '0',
+      'data-reactions-enabled': '1',
+      'data-emit-metadata': '0',
+      'data-input-position': 'top',
+      'data-lang': 'ko',
+      'data-loading': 'lazy',
+      'data-theme': theme(),
+    };
+    for (var key in attrs) script.setAttribute(key, attrs[key]);
+    box.appendChild(script);
+
+    var toggle = document.getElementById('theme-toggle');
+    if (toggle) toggle.addEventListener('click', function () { setTimeout(sync, 40); });
+
+    // 게으른 로딩이라 iframe 은 스크롤해야 붙는다. 붙는 순간 테마를 한 번 맞춘다.
+    if (window.MutationObserver) {
+      var observer = new MutationObserver(function () {
+        var frame = box.querySelector('iframe.giscus-frame');
+        if (!frame) return;
+        observer.disconnect();
+        frame.addEventListener('load', function () { setTimeout(sync, 120); });
+      });
+      observer.observe(box, { childList: true });
+    }
+  })();
+</script>

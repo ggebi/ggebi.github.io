@@ -623,6 +623,38 @@ main {
   color: var(--accent);
 }
 
+/* ---------- 댓글 · 리액션 (giscus) ---------- */
+
+.talk {
+  margin: 3.2rem 0 0;
+  padding-top: 1.7rem;
+  border-top: 1px solid var(--border);
+}
+
+.talk-title {
+  margin: 0 0 0.35rem;
+  font-size: 1.14rem;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.talk-sub {
+  margin: 0 0 1.2rem;
+  font-size: 0.9rem;
+  line-height: 1.66;
+  color: var(--text-muted);
+}
+
+.talk-box {
+  min-height: 3rem;
+}
+
+.talk-box iframe {
+  width: 100%;
+  border: 0;
+}
+
 /* ---------- 404 ---------- */
 
 .not-found {
