@@ -1,0 +1,1828 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>자고 일어났더니 피클(Pickle)이 사이트 3개를 짜놨다 · ggebi</title>
+    <meta
+      name="description"
+      content="아이디어는 있는데 밤에 코드를 짤 체력이 없었습니다. 그래서 자기 전에 피클(Pickle)에게 문장만 던져두고 아침에 결과물을 받기로 했어요. 블로그, 13F 트래커, 정치인 FM 서비스까지 — 제가 한 일과 맡긴 일의 경계를 정리했습니다."
+    />
+    <link rel="canonical" href="https://ggebi.github.io/notes/night-builder/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="author" content="ggebi" />
+    <meta name="theme-color" content="#fcfcfb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="ggebi" />
+    <meta property="og:title" content="자고 일어났더니 피클(Pickle)이 사이트 3개를 짜놨다" />
+    <meta
+      property="og:description"
+      content="잠들기 전에 피클(Pickle)에게 한 줄 던지고, 아침에 결과물을 받았습니다. 블로그·13F 트래커·정치인 FM 서비스로 확인한 위임의 경계."
+    />
+    <meta property="og:url" content="https://ggebi.github.io/notes/night-builder/" />
+    <meta property="og:image" content="https://ggebi.github.io/og-default.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="article:published_time" content="2026-12-07T09:10:00+09:00" />
+
+    <!-- X / Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="자고 일어났더니 피클(Pickle)이 사이트 3개를 짜놨다" />
+    <meta
+      name="twitter:description"
+      content="자는 동안 피클(Pickle)이 벌인 일과, 제가 하지 않은 일들. 사이드 프로젝트 세 개로 정리한 위임의 경계."
+    />
+    <meta name="twitter:image" content="https://ggebi.github.io/og-default.png" />
+
+    <script>
+      // 첫 페인트 전에 테마를 정한다. (사이트의 다른 페이지와 같은 키를 쓴다)
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme = stored || (prefersDark ? 'dark' : 'light');
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+
+    <style>
+      /* ================================================================
+         tokens — ggebi.github.io 의 전역 팔레트와 같은 값
+         ================================================================ */
+      :root {
+        color-scheme: light;
+
+        --font-sans:
+          -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+          'Apple SD Gothic Neo', 'Pretendard', 'Malgun Gothic', 'Noto Sans KR', 'Noto Sans JP',
+          sans-serif;
+        --font-kr:
+          'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', -apple-system,
+          sans-serif;
+        --font-mono:
+          ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono',
+          'D2Coding', monospace;
+
+        --bg: #fcfcfb;
+        --bg-elevated: #ffffff;
+        --bg-sunken: #f6f6f3;
+        --text: #17181a;
+        --text-muted: #63666d;
+        --text-faint: #8b8e95;
+        --border: #e5e5e1;
+        --border-strong: #d3d3ce;
+        --accent: #1d4ed8;
+        --accent-soft: rgba(29, 78, 216, 0.08);
+        --accent-line: rgba(29, 78, 216, 0.32);
+        --warn: #b45309;
+        --warn-soft: rgba(180, 83, 9, 0.09);
+        --bad: #b91c1c;
+        --bad-soft: rgba(185, 28, 28, 0.08);
+        --ok: #15803d;
+        --ok-soft: rgba(21, 128, 61, 0.09);
+
+        /* 단계 색 — 그림과 카드가 같이 쓴다 */
+        --k1: #2f6fed;
+        --k2: #8b5cf6;
+        --k3: #ec4899;
+        --k4: #e08a12;
+        --k5: #0f9d8f;
+        --k6: #e05252;
+        --k7: #ef7126;
+        --k8: #0ea5c4;
+
+        --measure: 44rem;
+        --radius: 10px;
+        --radius-lg: 16px;
+        --shadow: 0 1px 2px rgba(23, 24, 26, 0.04), 0 8px 24px -16px rgba(23, 24, 26, 0.22);
+      }
+
+      :root[data-theme='dark'] {
+        color-scheme: dark;
+
+        --bg: #0d0e10;
+        --bg-elevated: #141619;
+        --bg-sunken: #101215;
+        --text: #e8e8e5;
+        --text-muted: #a0a3aa;
+        --text-faint: #7c7f86;
+        --border: #23262b;
+        --border-strong: #33373e;
+        --accent: #8ab4ff;
+        --accent-soft: rgba(138, 180, 255, 0.12);
+        --accent-line: rgba(138, 180, 255, 0.4);
+        --warn: #f0b060;
+        --warn-soft: rgba(240, 176, 96, 0.1);
+        --bad: #ff8f8f;
+        --bad-soft: rgba(255, 143, 143, 0.1);
+        --ok: #6ee7a0;
+        --ok-soft: rgba(110, 231, 160, 0.1);
+
+        --k1: #6ea8ff;
+        --k2: #b197fc;
+        --k3: #f472b6;
+        --k4: #fbbf24;
+        --k5: #34d399;
+        --k6: #f87171;
+        --k7: #fb923c;
+        --k8: #22d3ee;
+
+        --shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 10px 30px -18px rgba(0, 0, 0, 0.9);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        -webkit-text-size-adjust: 100%;
+        scroll-behavior: smooth;
+        scroll-padding-top: 5rem;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        * {
+          animation-duration: 0.001ms !important;
+          transition-duration: 0.001ms !important;
+        }
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font-sans);
+        font-size: 1rem;
+        line-height: 1.75;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        word-break: keep-all;
+        overflow-wrap: break-word;
+      }
+
+      ::selection {
+        background: var(--accent-soft);
+      }
+
+      a {
+        color: var(--accent);
+        text-decoration: none;
+        text-underline-offset: 3px;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+
+      /* ================================================================
+         chrome
+         ================================================================ */
+      .skip {
+        position: absolute;
+        left: -9999px;
+        top: 0;
+        padding: 0.6rem 1rem;
+        background: var(--text);
+        color: var(--bg);
+        border-radius: 0 0 8px 0;
+        z-index: 20;
+      }
+      .skip:focus {
+        left: 0;
+      }
+
+      .progress {
+        position: fixed;
+        inset: 0 0 auto 0;
+        height: 2px;
+        background: transparent;
+        z-index: 30;
+      }
+      .progress span {
+        display: block;
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, var(--k1), var(--k2), var(--k3), var(--k8));
+        transition: width 80ms linear;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border);
+      }
+      .topbar-inner {
+        max-width: var(--measure);
+        margin: 0 auto;
+        padding: 0.7rem 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+      .back {
+        font-size: 0.84rem;
+        color: var(--text-muted);
+        font-family: var(--font-mono);
+      }
+      .back:hover {
+        color: var(--text);
+        text-decoration: none;
+      }
+      .icon-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.1rem;
+        height: 2.1rem;
+        padding: 0;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: var(--bg-elevated);
+        color: var(--text-muted);
+        cursor: pointer;
+        transition:
+          color 0.15s,
+          border-color 0.15s,
+          transform 0.15s;
+      }
+      .icon-btn:hover {
+        color: var(--text);
+        border-color: var(--border-strong);
+      }
+      .icon-btn:active {
+        transform: scale(0.94);
+      }
+      .icon-btn svg {
+        width: 1.05rem;
+        height: 1.05rem;
+      }
+      .icon-moon {
+        display: none;
+      }
+      :root[data-theme='dark'] .icon-sun {
+        display: none;
+      }
+      :root[data-theme='dark'] .icon-moon {
+        display: block;
+      }
+
+      /* ================================================================
+         article
+         ================================================================ */
+      .page {
+        max-width: var(--measure);
+        margin: 0 auto;
+        padding: 3.25rem 1.5rem 5rem;
+      }
+
+      .kicker {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin: 0 0 1rem;
+      }
+
+      h1 {
+        font-family: var(--font-kr);
+        font-size: clamp(1.72rem, 5.1vw, 2.4rem);
+        line-height: 1.26;
+        letter-spacing: -0.032em;
+        margin: 0 0 1rem;
+        font-weight: 800;
+      }
+      h1 .sub {
+        display: block;
+        font-size: 0.47em;
+        font-weight: 500;
+        letter-spacing: -0.012em;
+        color: var(--text-muted);
+        margin-top: 0.5rem;
+        line-height: 1.55;
+      }
+
+      .lede {
+        font-size: 1.06rem;
+        color: var(--text-muted);
+        margin: 0 0 1.4rem;
+      }
+      .lede strong {
+        color: var(--text);
+        font-weight: 650;
+      }
+
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.4rem 0.9rem;
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        color: var(--text-faint);
+        padding-bottom: 1.75rem;
+        border-bottom: 1px solid var(--border);
+      }
+      .meta .dot {
+        opacity: 0.5;
+      }
+
+      .tldr {
+        margin: 2rem 0 0;
+        padding: 1.15rem 1.25rem 1.2rem 1.35rem;
+        border: 1px solid var(--border);
+        border-left: 2px solid var(--accent);
+        border-radius: var(--radius);
+        background: var(--bg-elevated);
+        box-shadow: var(--shadow);
+      }
+      .tldr h2 {
+        margin: 0 0 0.6rem;
+        font-size: 0.72rem;
+        font-family: var(--font-mono);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--text-faint);
+        font-weight: 600;
+      }
+      .tldr ul {
+        margin: 0;
+        padding-left: 1.1rem;
+      }
+      .tldr li {
+        margin: 0.35rem 0;
+        font-size: 0.94rem;
+        color: var(--text-muted);
+        line-height: 1.65;
+      }
+      .tldr li strong {
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      .prose {
+        margin-top: 2.75rem;
+        font-size: 1.02rem;
+      }
+      .prose > p {
+        margin: 0 0 1.25rem;
+      }
+      .prose h2 {
+        display: flex;
+        align-items: baseline;
+        gap: 0.7rem;
+        font-family: var(--font-kr);
+        font-size: 1.26rem;
+        letter-spacing: -0.022em;
+        line-height: 1.42;
+        margin: 3.1rem 0 1rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--border);
+        font-weight: 750;
+      }
+      .prose h2:first-of-type {
+        margin-top: 0.5rem;
+        border-top: none;
+        padding-top: 0;
+      }
+      .prose h2 .num {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: var(--accent);
+        letter-spacing: 0.04em;
+        flex: none;
+        padding-top: 0.24rem;
+      }
+      .prose strong {
+        font-weight: 680;
+      }
+      .prose em {
+        font-style: normal;
+        background: var(--accent-soft);
+        padding: 0 0.22em;
+        border-radius: 3px;
+      }
+      .prose ul {
+        padding-left: 1.15rem;
+        margin: 0 0 1.25rem;
+      }
+      .prose li {
+        margin: 0.4rem 0;
+      }
+      .prose li::marker {
+        color: var(--text-faint);
+      }
+
+      /* 한 문장짜리 펀치라인 */
+      .beat {
+        margin: 1.6rem 0 1.5rem;
+        padding-left: 1rem;
+        border-left: 3px solid var(--accent);
+        font-family: var(--font-kr);
+        font-size: 1.18rem;
+        line-height: 1.5;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--text);
+      }
+
+      .aside {
+        margin: 1.6rem 0;
+        padding: 0.9rem 1.1rem;
+        border-radius: var(--radius);
+        background: var(--bg-sunken);
+        border: 1px solid var(--border);
+        font-size: 0.9rem;
+        line-height: 1.68;
+        color: var(--text-muted);
+      }
+      .aside strong {
+        color: var(--text);
+      }
+
+      code.inline {
+        font-family: var(--font-mono);
+        font-size: 0.88em;
+        background: var(--bg-sunken);
+        border: 1px solid var(--border);
+        border-radius: 5px;
+        padding: 0.08em 0.34em;
+        white-space: nowrap;
+      }
+
+      /* ================================================================
+         그림 (인라인 SVG)
+         ================================================================ */
+      figure.fig {
+        margin: 2.05rem 0 2.25rem;
+      }
+      figure.fig .art {
+        padding: 1rem 0.85rem 0.9rem;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        background: var(--bg-elevated);
+        box-shadow: var(--shadow);
+      }
+      figure.fig figcaption {
+        margin-top: 0.8rem;
+        padding: 0 0.15rem;
+        font-size: 0.84rem;
+        line-height: 1.64;
+        color: var(--text-muted);
+      }
+      figure.fig figcaption b {
+        color: var(--text);
+        font-weight: 650;
+      }
+
+      .fig-scroll {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      figure.fig svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      @media (max-width: 640px) {
+        .fig-scroll svg {
+          min-width: 560px;
+        }
+        .fig-scroll.wide svg {
+          min-width: 660px;
+        }
+      }
+
+      /* SVG 공용 타이포 — 색은 전부 토큰에서 온다 */
+      svg.fg {
+        font-family: var(--font-kr);
+        fill: var(--text);
+      }
+      svg.fg text {
+        paint-order: stroke;
+      }
+      .t-title {
+        font-size: 13.5px;
+        font-weight: 750;
+        letter-spacing: -0.01em;
+        fill: var(--text);
+      }
+      .t-b {
+        font-size: 12px;
+        font-weight: 650;
+        fill: var(--text);
+      }
+      .t {
+        font-size: 11px;
+        fill: var(--text-muted);
+      }
+      .t-xs {
+        font-size: 10px;
+        fill: var(--text-faint);
+      }
+      .t-mono {
+        font-family: var(--font-mono);
+        font-size: 9.8px;
+        fill: var(--text-faint);
+      }
+      .t-mono-b {
+        font-family: var(--font-mono);
+        font-size: 9.8px;
+        font-weight: 650;
+      }
+      .k1 {
+        --c: var(--k1);
+      }
+      .k2 {
+        --c: var(--k2);
+      }
+      .k3 {
+        --c: var(--k3);
+      }
+      .k4 {
+        --c: var(--k4);
+      }
+      .k5 {
+        --c: var(--k5);
+      }
+      .k6 {
+        --c: var(--k6);
+      }
+      .k7 {
+        --c: var(--k7);
+      }
+      .k8 {
+        --c: var(--k8);
+      }
+      .acl {
+        fill: var(--accent);
+      }
+
+      /* 타이포 클래스(.t, .t-mono …)가 인라인 fill 을 덮어쓰지 않도록,
+         같은 색 토큰이 적힌 텍스트는 속성 선택자로 다시 칠한다. */
+      svg.fg text[fill='var(--k1)'] {
+        fill: var(--k1);
+      }
+      svg.fg text[fill='var(--k2)'] {
+        fill: var(--k2);
+      }
+      svg.fg text[fill='var(--k3)'] {
+        fill: var(--k3);
+      }
+      svg.fg text[fill='var(--k4)'] {
+        fill: var(--k4);
+      }
+      svg.fg text[fill='var(--k5)'] {
+        fill: var(--k5);
+      }
+      svg.fg text[fill='var(--k6)'] {
+        fill: var(--k6);
+      }
+      svg.fg text[fill='var(--k7)'] {
+        fill: var(--k7);
+      }
+      svg.fg text[fill='var(--k8)'] {
+        fill: var(--k8);
+      }
+      svg.fg text[fill='var(--text)'] {
+        fill: var(--text);
+      }
+      svg.fg text[fill='var(--text-muted)'] {
+        fill: var(--text-muted);
+      }
+      svg.fg text[fill='var(--text-faint)'] {
+        fill: var(--text-faint);
+      }
+      svg.fg text[fill='var(--accent)'] {
+        fill: var(--accent);
+      }
+
+      /* ================================================================
+         위젯
+         ================================================================ */
+      .widget {
+        margin: 2.4rem 0 2.6rem;
+        padding: 1.2rem 1.15rem 1.3rem;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        background: var(--bg-elevated);
+        box-shadow: var(--shadow);
+      }
+      .widget-head h3 {
+        margin: 0.12rem 0 0.3rem;
+        font-family: var(--font-kr);
+        font-size: 1.1rem;
+        letter-spacing: -0.02em;
+        font-weight: 750;
+      }
+      .widget-kicker {
+        margin: 0;
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      .widget-head p {
+        margin: 0;
+        font-size: 0.86rem;
+        line-height: 1.6;
+        color: var(--text-muted);
+      }
+      .widget-body {
+        margin-top: 1rem;
+      }
+
+      /* 세그먼트 토글 */
+      .seg {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.3rem;
+        padding: 0.28rem;
+        border: 1px solid var(--border);
+        border-radius: 11px;
+        background: var(--bg-sunken);
+      }
+      .seg button {
+        padding: 0.5rem 0.35rem;
+        border: 0;
+        border-radius: 8px;
+        background: transparent;
+        color: var(--text-muted);
+        font-family: var(--font-kr);
+        font-size: 0.83rem;
+        font-weight: 650;
+        cursor: pointer;
+        transition:
+          background 0.15s,
+          color 0.15s,
+          box-shadow 0.15s;
+      }
+      .seg button:hover {
+        color: var(--text);
+      }
+      .seg button[data-on='true'] {
+        background: var(--bg-elevated);
+        color: var(--text);
+        box-shadow:
+          inset 0 0 0 1px var(--border),
+          0 1px 3px rgba(23, 24, 26, 0.07);
+      }
+      .seg button:focus-visible,
+      .cmp-fill:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      /* 시간 비교 */
+      .cmp {
+        margin-top: 0.95rem;
+        display: grid;
+        gap: 0.62rem;
+      }
+      .cmp-legend {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.35rem 0.9rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px dashed var(--border);
+        font-family: var(--font-mono);
+        font-size: 0.66rem;
+        color: var(--text-faint);
+      }
+      .cmp-legend span {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+      }
+      .cmp-legend .sw {
+        display: inline-block;
+        width: 14px;
+        height: 6px;
+        border-radius: 3px;
+        background: var(--k6);
+      }
+      .cmp-legend .sw.ghost {
+        width: 2px;
+        height: 11px;
+        border-radius: 1px;
+        background: var(--text-faint);
+      }
+      .cmp-legend-note {
+        margin-left: auto;
+      }
+      .cmp-row {
+        display: grid;
+        grid-template-columns: 7.4rem minmax(0, 1fr) 4.9rem;
+        gap: 0.55rem;
+        align-items: center;
+      }
+      .cmp-name {
+        font-size: 0.83rem;
+        font-weight: 600;
+        color: var(--text);
+        line-height: 1.35;
+      }
+      .cmp-track {
+        position: relative;
+        height: 11px;
+        border-radius: 6px;
+        background: var(--bg-sunken);
+        box-shadow: inset 0 0 0 1px var(--border);
+      }
+      .cmp-fill {
+        display: block;
+        height: 100%;
+        width: 0%;
+        border-radius: 6px;
+        background: var(--k6);
+        transition:
+          width 0.35s ease,
+          background 0.25s;
+      }
+      .cmp-row.is-delegate .cmp-fill {
+        background: var(--k5);
+      }
+      .cmp-ghost {
+        position: absolute;
+        top: -3px;
+        bottom: -3px;
+        left: 0;
+        width: 2px;
+        border-radius: 1px;
+        background: var(--text-faint);
+        opacity: 0.6;
+        transition: left 0.35s ease;
+      }
+      .cmp-val {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        line-height: 1.32;
+        text-align: right;
+      }
+      .cmp-val b {
+        font-size: 0.8rem;
+        font-weight: 650;
+        color: var(--text);
+        font-variant-numeric: tabular-nums;
+      }
+      .cmp-val em {
+        font-style: normal;
+        font-family: var(--font-mono);
+        font-size: 0.64rem;
+        color: var(--text-faint);
+      }
+      .cmp-total {
+        margin-top: 0.3rem;
+        padding: 0.8rem 0.95rem 0.85rem;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--bg-sunken);
+      }
+      .cmp-total > div {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+      .cmp-total > div + div {
+        margin-top: 0.22rem;
+      }
+      .cmp-total span {
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        letter-spacing: 0.02em;
+        color: var(--text-faint);
+      }
+      .cmp-total b {
+        font-family: var(--font-kr);
+        font-size: 1.05rem;
+        font-weight: 750;
+        letter-spacing: -0.02em;
+        font-variant-numeric: tabular-nums;
+      }
+      .cmp-total p {
+        margin: 0.6rem 0 0;
+        padding-top: 0.55rem;
+        border-top: 1px dashed var(--border);
+        font-size: 0.82rem;
+        line-height: 1.55;
+        color: var(--text-muted);
+      }
+      .cmp-total p b {
+        color: var(--text);
+        font-size: 0.88rem;
+      }
+
+      /* 지시문 비교 */
+      .say {
+        margin-top: 0.95rem;
+        padding: 0.9rem 1rem 0.95rem;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--bg-sunken);
+      }
+      .say[hidden] {
+        display: none;
+      }
+      .say-label {
+        margin: 0 0 0.45rem;
+        font-family: var(--font-mono);
+        font-size: 0.64rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--text-faint);
+      }
+      .say-text {
+        margin: 0 0 0.75rem;
+        font-size: 0.9rem;
+        line-height: 1.7;
+        color: var(--text);
+      }
+      .say-list {
+        margin: 0 0 0.8rem;
+        padding-left: 1.05rem;
+        font-size: 0.86rem;
+        line-height: 1.68;
+        color: var(--text-muted);
+      }
+      .say-list li {
+        margin: 0.18rem 0;
+      }
+      .say-list li::marker {
+        color: var(--accent);
+      }
+      .say-result {
+        margin: 0;
+        padding-top: 0.6rem;
+        border-top: 1px dashed var(--border);
+        font-size: 0.82rem;
+        line-height: 1.55;
+        color: var(--text-muted);
+      }
+      .say-result b {
+        color: var(--text);
+      }
+
+      /* ================================================================
+         foot
+         ================================================================ */
+      .foot {
+        border-top: 1px solid var(--border);
+        background: var(--bg-sunken);
+      }
+      .foot-inner {
+        max-width: var(--measure);
+        margin: 0 auto;
+        padding: 1.6rem 1.5rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.6rem;
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
+        color: var(--text-faint);
+      }
+      .foot-inner nav {
+        display: flex;
+        gap: 1rem;
+      }
+      .foot-inner a {
+        color: var(--text-muted);
+      }
+      .foot-inner a:hover {
+        color: var(--text);
+        text-decoration: none;
+      }
+
+      @media (max-width: 560px) {
+        .page {
+          padding: 2.25rem 1.1rem 4rem;
+        }
+        .cmp-row {
+          grid-template-columns: minmax(0, 1fr) 4.4rem;
+          row-gap: 0.28rem;
+        }
+        .cmp-name {
+          grid-column: 1;
+          grid-row: 1;
+        }
+        .cmp-val {
+          grid-column: 2;
+          grid-row: 1;
+        }
+        .cmp-track {
+          grid-column: 1 / -1;
+          grid-row: 2;
+        }
+        .cmp-legend-note {
+          display: none;
+        }
+        .topbar-inner {
+          padding: 0.6rem 1.1rem;
+        }
+        .foot-inner {
+          padding: 1.25rem 1.1rem;
+        }
+      }
+    </style>
+
+    <!-- Cloudflare Web Analytics -->
+    <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bd9f28533afa40bf9f8054c59e776b78"}'></script>
+    <!-- End Cloudflare Web Analytics -->
+  </head>
+
+  <body>
+    <a class="skip" href="#content">본문으로 건너뛰기</a>
+    <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="back" href="/">← ggebi.github.io</a>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="다크 모드로 전환">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2"></circle>
+            <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1Z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="content">
+      <article class="page">
+        <header>
+          <p class="kicker">engineering note · side project</p>
+          <h1>
+            자고 일어났더니 피클(Pickle)이 <br />사이트 3개를 짜놨다
+            <span class="sub">13F 트래커 · PoliScout · 블로그까지 — 밤 12시에 코딩 안 하고 굴려본 후기</span>
+          </h1>
+          <p class="lede">
+            밤 열두 시가 넘으면 코드를 못 짜겠더라고요. 아이디어는 쌓이는데, 폴더를 만들고 패키지를 깔
+            체력이 남아 있지 않습니다. 그래서 순서를 바꿨어요. 자기 전에 피클(Pickle)에게 문장만 던져두고,
+            다음 날 아침에 결과물을 봅니다. <strong>검토는 출근 전 10분, 고칠 건 퇴근 후 30분</strong>이면
+            끝납니다.
+          </p>
+          <div class="meta">
+            <span>2026-12-07</span>
+            <span class="dot">·</span>
+            <span>읽는 시간 6분</span>
+            <span class="dot">·</span>
+            <span>ggebi</span>
+          </div>
+        </header>
+
+        <div class="tldr">
+          <h2>세 줄 요약</h2>
+          <ul>
+            <li>
+              사이드 프로젝트를 멈추는 건 실력이 아니라 <strong>시작 비용</strong>입니다. 밤에 폴더를 열지
+              않아도 되게 순서를 바꿨어요.
+            </li>
+            <li>
+              블로그, 13F 트래커, 정치인 FM 서비스까지 — 만든 건 피클(Pickle)이고, 제가 직접 한 건 <strong>방향을 정하고 버튼을 누른
+              일</strong>이었습니다.
+            </li>
+            <li>
+              아래에서 작업을 골라 두 버튼을 눌러보면, 직접 짤 때와 맡길 때의 시간이 얼마나 벌어지는지
+              보입니다.
+            </li>
+          </ul>
+        </div>
+
+        <div class="prose">
+          <h2 id="s1"><span class="num">01</span>밤 12시에 VS Code를 열지 않기로 했다</h2>
+
+          <p>
+            사이드 프로젝트가 아이디어 단계에서 멈추는 이유는 재능이 아니에요. 대개는 시작 비용입니다.
+            폴더를 만들고, 패키지를 깔고, 첫 커밋까지 가는 그 한 시간. 그 한 시간을 낼 체력이 없다는 게
+            진짜 문제죠.
+          </p>
+
+          <p>
+            회사 일을 끝내고 집안일을 정리하고 나면 열한 시가 넘어요. 그때 새 프로젝트를 시작하면 다음 날
+            오전이 같이 날아갑니다. 주말에 몰아서 하겠다고 마음먹어도, 주말에는 몸이 먼저 쉬고 싶어
+            하고요. 그래서 열 번을 결심하고 열 번을 접었습니다.
+          </p>
+
+          <p>
+            어느 날부터 순서를 바꿨어요. 코딩을 하는 대신, 자기 전에 피클에게 하고 싶은 걸 문장으로
+            던져둡니다. 그러면 아침에 결과물이 와 있어요. 출근 전에 10분 보고, 마음에 안 드는 부분은
+            퇴근 후에 30분 동안 고치게 합니다.
+          </p>
+
+          <p>
+            제가 쓰는 건 <strong>피클(Pickle)</strong>이라는 개인용 AI 비서 앱이에요. 채팅으로 일을 시키면 파일을 만들고,
+            코드를 고치고, 결과를 정리해서 가져옵니다. 이 글은 그 피클을 밤사이 굴려서 받은 결과물 세 개에
+            대한 기록입니다.
+          </p>
+
+          <p>
+            제 몫은 <strong>&ldquo;무엇을 만들지&rdquo;와 &ldquo;이건 아니다&rdquo;를 말하는 것</strong>입니다.
+            나머지는 제가 자는 동안 피클이 벌여요. 처음엔 이게 좀 이상했습니다. 제가 안 한 일이 제 폴더에
+            쌓여 있는데, 결과는 제가 원한 쪽에 가까우니까요.
+          </p>
+
+          <p class="beat">아이디어를 코드로 바꾸는 데 필요한 건 밤샘 체력이 아니었습니다.</p>
+
+          <figure class="fig">
+            <div class="art">
+              <div class="fig-scroll wide">
+                <svg class="fg" viewBox="0 0 720 392" role="img" aria-labelledby="fig1t">
+                  <title id="fig1t">
+                    밤 1시에 요청해서 아침 7시에 결과물을 받기까지, 세 프로젝트의 작업 타임라인
+                  </title>
+                  <defs>
+                    <linearGradient id="f1band" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0" stop-color="var(--k2)" stop-opacity="0.10" />
+                      <stop offset="1" stop-color="var(--k8)" stop-opacity="0.05" />
+                    </linearGradient>
+                  </defs>
+
+                  <text class="t-title" x="15" y="18">밤 1시에 던지고, 아침 7시에 받았다</text>
+                  <text class="t-mono" x="705" y="18" text-anchor="end">가로축 = 시각</text>
+
+                  <rect x="120" y="30" width="480" height="292" rx="10" fill="url(#f1band)" />
+                  <text class="t-mono" x="128" y="46" fill="var(--k2)">자는 동안</text>
+                  <text class="t-mono" x="592" y="46" text-anchor="end">일어나서 확인</text>
+
+                  <!-- 시간 눈금 -->
+                  <g>
+                    <text class="t-mono" x="120" y="66" text-anchor="middle">01</text>
+                    <text class="t-mono" x="210" y="66" text-anchor="middle">02</text>
+                    <text class="t-mono" x="300" y="66" text-anchor="middle">03</text>
+                    <text class="t-mono" x="390" y="66" text-anchor="middle">04</text>
+                    <text class="t-mono" x="480" y="66" text-anchor="middle">05</text>
+                    <text class="t-mono" x="570" y="66" text-anchor="middle">06</text>
+                    <text class="t-mono" x="660" y="66" text-anchor="middle">07</text>
+                    <path d="M120 72V322M210 72V322M300 72V322M390 72V322M480 72V322M570 72V322M660 72V322" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 5" />
+                  </g>
+
+                  <!-- 블로그 -->
+                  <text class="t-b" x="15" y="95">블로그</text>
+                  <text class="t-xs" x="15" y="110">정적 사이트</text>
+                  <text class="t-mono" x="128" y="80" fill="var(--k1)">01:05 요청</text>
+                  <rect x="135" y="86" width="120" height="30" rx="7" fill="var(--k1)" fill-opacity="0.1" stroke="var(--k1)" stroke-opacity="0.45" />
+                  <text class="t-mono" x="195" y="105" text-anchor="middle" fill="var(--text)">Astro 세팅</text>
+                  <rect x="258" y="86" width="102" height="30" rx="7" fill="var(--k1)" fill-opacity="0.1" stroke="var(--k1)" stroke-opacity="0.45" />
+                  <text class="t-mono" x="309" y="105" text-anchor="middle" fill="var(--text)">RSS·사이트맵</text>
+                  <rect x="363" y="86" width="102" height="30" rx="7" fill="var(--k6)" fill-opacity="0.1" stroke="var(--k6)" stroke-opacity="0.5" />
+                  <text class="t-mono" x="414" y="105" text-anchor="middle" fill="var(--text)">배포 실패 ×3</text>
+                  <rect x="468" y="86" width="42" height="30" rx="7" fill="var(--k4)" fill-opacity="0.12" stroke="var(--k4)" stroke-opacity="0.5" />
+                  <text class="t-mono" x="489" y="105" text-anchor="middle" fill="var(--text)">수정</text>
+                  <circle cx="585" cy="101" r="5.5" fill="var(--bg-elevated)" stroke="var(--k5)" stroke-width="2.4" />
+                  <text class="t-mono" x="585" y="80" text-anchor="middle" fill="var(--k5)">06:10 도착</text>
+
+                  <!-- 13F -->
+                  <text class="t-b" x="15" y="179">13F 트래커</text>
+                  <text class="t-xs" x="15" y="194">서버 0원</text>
+                  <text class="t-mono" x="165" y="164" fill="var(--k1)">01:20 요청</text>
+                  <rect x="165" y="170" width="150" height="30" rx="7" fill="var(--k1)" fill-opacity="0.1" stroke="var(--k1)" stroke-opacity="0.45" />
+                  <text class="t-mono" x="240" y="189" text-anchor="middle" fill="var(--text)">SEC 13F 파싱</text>
+                  <rect x="318" y="170" width="102" height="30" rx="7" fill="var(--k1)" fill-opacity="0.1" stroke="var(--k1)" stroke-opacity="0.45" />
+                  <text class="t-mono" x="369" y="189" text-anchor="middle" fill="var(--text)">4분기 차트</text>
+                  <rect x="423" y="170" width="87" height="30" rx="7" fill="var(--k5)" fill-opacity="0.1" stroke="var(--k5)" stroke-opacity="0.5" />
+                  <text class="t-mono" x="466" y="189" text-anchor="middle" fill="var(--text)">JSON 다이어트</text>
+                  <rect x="513" y="170" width="87" height="30" rx="7" fill="var(--k1)" fill-opacity="0.1" stroke="var(--k1)" stroke-opacity="0.45" />
+                  <text class="t-mono" x="556" y="189" text-anchor="middle" fill="var(--text)">검증</text>
+                  <circle cx="630" cy="185" r="5.5" fill="var(--bg-elevated)" stroke="var(--k5)" stroke-width="2.4" />
+                  <text class="t-mono" x="630" y="164" text-anchor="middle" fill="var(--k5)">06:40 도착</text>
+
+                  <!-- PoliScout -->
+                  <text class="t-b" x="15" y="263">PoliScout</text>
+                  <text class="t-xs" x="15" y="278">정치인 FM</text>
+                  <text class="t-mono" x="180" y="248" fill="var(--k1)">01:30 요청</text>
+                  <rect x="180" y="254" width="120" height="30" rx="7" fill="var(--k1)" fill-opacity="0.1" stroke="var(--k1)" stroke-opacity="0.45" />
+                  <text class="t-mono" x="240" y="273" text-anchor="middle" fill="var(--text)">기획서 v1</text>
+                  <rect x="303" y="254" width="57" height="30" rx="7" fill="var(--k4)" fill-opacity="0.12" stroke="var(--k4)" stroke-opacity="0.5" />
+                  <text class="t-mono" x="331" y="273" text-anchor="middle" fill="var(--text)">법 검토</text>
+                  <rect x="363" y="254" width="87" height="30" rx="7" fill="var(--k1)" fill-opacity="0.1" stroke="var(--k1)" stroke-opacity="0.45" />
+                  <text class="t-mono" x="406" y="273" text-anchor="middle" fill="var(--text)">기획서 v1.2</text>
+                  <rect x="453" y="254" width="102" height="30" rx="7" fill="var(--k1)" fill-opacity="0.1" stroke="var(--k1)" stroke-opacity="0.45" />
+                  <text class="t-mono" x="504" y="273" text-anchor="middle" fill="var(--text)">화면 구현</text>
+                  <rect x="558" y="254" width="42" height="30" rx="7" fill="var(--k1)" fill-opacity="0.1" stroke="var(--k1)" stroke-opacity="0.45" />
+                  <text class="t-mono" x="579" y="273" text-anchor="middle" fill="var(--text)">검증</text>
+                  <circle cx="645" cy="269" r="5.5" fill="var(--bg-elevated)" stroke="var(--k5)" stroke-width="2.4" />
+                  <text class="t-mono" x="645" y="248" text-anchor="middle" fill="var(--k5)">06:50 도착</text>
+
+                  <!-- 범례 -->
+                  <rect x="15" y="337" width="10" height="10" rx="3" fill="var(--k1)" fill-opacity="0.35" />
+                  <text class="t-xs" x="31" y="346">작업</text>
+                  <rect x="75" y="337" width="10" height="10" rx="3" fill="var(--k6)" fill-opacity="0.4" />
+                  <text class="t-xs" x="91" y="346">실패하고 다시 한 구간</text>
+                  <rect x="235" y="337" width="10" height="10" rx="3" fill="var(--k4)" fill-opacity="0.45" />
+                  <text class="t-xs" x="251" y="346">판단이 필요했던 곳</text>
+                  <circle cx="380" cy="342" r="5" fill="var(--bg-elevated)" stroke="var(--k5)" stroke-width="2" />
+                  <text class="t-xs" x="393" y="346">결과물 도착</text>
+                  <text class="t-xs" x="705" y="346" text-anchor="end">빈 구간은 대기</text>
+
+                  <text class="t" x="360" y="374" text-anchor="middle">
+                    제가 한 일은 첫 줄을 던지고, 아침에 도착한 걸 읽은 것뿐입니다.
+                  </text>
+                </svg>
+              </div>
+            </div>
+            <figcaption>
+              <b>그림 1 — 세 프로젝트의 밤.</b> 실제로는 각각 다른 밤이라, 흐름이 보이게 한 밤으로 겹쳐
+              그렸습니다. 빨간 칸은 실패하고 다시 한 구간이에요. 첫 배포가 세 번 깨졌는데, 그건 아침에
+              로그를 보고 고치게 했습니다.
+            </figcaption>
+          </figure>
+
+          <section class="widget" id="w-time">
+            <div class="widget-head">
+              <p class="widget-kicker">widget 01 · 시간 비교</p>
+              <h3>같은 일, 직접 하면 몇 시간일까</h3>
+              <p>
+                최근에 맡긴 작업들입니다. 두 버튼을 눌러 보세요. 회색 선은 반대쪽으로 했을 때의
+                위치예요. 숫자는 제가 쓴 밤을 어림한 값입니다.
+              </p>
+            </div>
+            <div class="widget-body">
+              <div class="seg" role="group" aria-label="작업 방식 선택">
+                <button type="button" data-mode="direct" data-on="true" aria-pressed="true">내가 직접 짤 때</button>
+                <button type="button" data-mode="delegate" data-on="false" aria-pressed="false">피클에게 맡길 때</button>
+              </div>
+
+              <div class="cmp">
+                <div class="cmp-legend">
+                  <span><i class="sw"></i>소요 시간</span>
+                  <span><i class="sw ghost"></i>반대쪽 소요</span>
+                  <span class="cmp-legend-note">체력은 5점 만점</span>
+                </div>
+
+                <div class="cmp-row" data-direct="10" data-delegate="0.5" data-sd="4" data-sg="1">
+                  <span class="cmp-name">블로그 세팅</span>
+                  <div class="cmp-track"><i class="cmp-fill"></i><b class="cmp-ghost"></b></div>
+                  <span class="cmp-val"><b>10시간</b><em>체력 4/5</em></span>
+                </div>
+                <div class="cmp-row" data-direct="14" data-delegate="1.5" data-sd="5" data-sg="2">
+                  <span class="cmp-name">공시 데이터 파싱</span>
+                  <div class="cmp-track"><i class="cmp-fill"></i><b class="cmp-ghost"></b></div>
+                  <span class="cmp-val"><b>14시간</b><em>체력 5/5</em></span>
+                </div>
+                <div class="cmp-row" data-direct="8" data-delegate="1" data-sd="3" data-sg="1">
+                  <span class="cmp-name">4분기 차트 그리기</span>
+                  <div class="cmp-track"><i class="cmp-fill"></i><b class="cmp-ghost"></b></div>
+                  <span class="cmp-val"><b>8시간</b><em>체력 3/5</em></span>
+                </div>
+                <div class="cmp-row" data-direct="12" data-delegate="1.5" data-sd="4" data-sg="2">
+                  <span class="cmp-name">화면·레이더 목업</span>
+                  <div class="cmp-track"><i class="cmp-fill"></i><b class="cmp-ghost"></b></div>
+                  <span class="cmp-val"><b>12시간</b><em>체력 4/5</em></span>
+                </div>
+                <div class="cmp-row" data-direct="6" data-delegate="0.5" data-sd="3" data-sg="1">
+                  <span class="cmp-name">테스트·빌드 검증</span>
+                  <div class="cmp-track"><i class="cmp-fill"></i><b class="cmp-ghost"></b></div>
+                  <span class="cmp-val"><b>6시간</b><em>체력 3/5</em></span>
+                </div>
+                <div class="cmp-row" data-direct="10" data-delegate="1" data-sd="3" data-sg="1">
+                  <span class="cmp-name">기획서·문서 정리</span>
+                  <div class="cmp-track"><i class="cmp-fill"></i><b class="cmp-ghost"></b></div>
+                  <span class="cmp-val"><b>10시간</b><em>체력 3/5</em></span>
+                </div>
+              </div>
+
+              <div class="cmp-total" aria-live="polite">
+                <div><span>합계</span><b id="cmp-hours">60시간</b></div>
+                <div><span>평균 체력</span><b id="cmp-stam">3.7/5</b></div>
+                <p id="cmp-verdict">
+                  <b>6시간짜리 일이 60시간이 됩니다.</b> 주말 두 번이 사라지고, 대개 첫 주에 포기합니다.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <h2 id="s2"><span class="num">02</span>사례 1 — 말 한마디로 시작한 정적 블로그</h2>
+
+          <p>
+            처음 던진 문장은 이거였어요. &ldquo;Astro로 블로그 하나 만들어줘. RSS랑 사이트맵, 방문자
+            통계까지.&rdquo; 다음 날 아침에 피클이 가져온 건 홈, 글 목록, 태그, RSS, 사이트맵, 다크 모드, 공유용
+            이미지, 방문자 통계 스니펫까지 붙은 사이트였습니다.
+          </p>
+
+          <p>
+            제가 한 일은 세 가지입니다. 저장소 만들기, 배포 설정에서 버튼 한 번 누르기, 첫 글 읽어보기.
+            나머지는 전부 제가 자는 동안 만들어져 있었어요. 글을 쓰는 방식도 미리 정해져 있었습니다.
+            마크다운 파일 하나 넣으면 목록과 RSS, 사이트맵에 자동으로 걸립니다.
+          </p>
+
+          <p>
+            물론 한 번에 끝나진 않았어요. 첫 배포에서 빌드가 세 번 실패했습니다. 원래 있던 설정이 새
+            생성기랑 안 맞았거든요. 로그는 아침에 읽었고, 고치는 건 피클에게 다시 맡겼습니다. 그 뒤로 블로그
+            때문에 밤을 새운 적은 없습니다.
+          </p>
+
+          <h2 id="s3"><span class="num">03</span>사례 2 — 서버비 0원 13F 트래커</h2>
+
+          <p>
+            &ldquo;워런 버핏 포트폴리오 추적하는 거 만들어볼래?&rdquo; 이 한 문장에서 시작했습니다. 미국
+            증권거래위원회 공시(13F-HR)에서 유명 투자자 10명의 분기 포트폴리오를 긁어와요. 새로 산 것,
+            늘린 것, 줄인 것, 다 판 것. 종목별로 누가 같이 들고 있는지도 보여줍니다.
+          </p>
+
+          <p>
+            서버는 없습니다. 일주일에 두 번 정적 파일을 갱신하고, 브라우저는 그 파일만 읽어요. 관심종목은
+            브라우저에 저장하니까 로그인도 필요 없습니다. 비용은 0원이에요. 데이터를 긁는 일은 공짜
+            공시로 하고, 화면은 정적 파일로 그리면 서버를 둘 이유가 없더라고요.
+          </p>
+
+          <p>
+            개인적으로 제일 마음에 드는 건 <strong>4분기 자산 추이 차트</strong>입니다. 차트 라이브러리
+            없이 SVG로 직접 그렸어요. 2025년 4분기 $423.0B에서 2026년 1분기 $384.5B까지 내려갔다가,
+            2026년 3분기 $461.5B로 돌아온 흐름이 한눈에 보입니다. 표로 보면 안 보이는 게 선으로 보이죠.
+          </p>
+
+          <p>
+            그리고 JSON 43% 다이어트. 같은 데이터를 두 군데에 넣고 있었어요. 한 곳만 남기고 필요할 때
+            색인을 붙였더니 1.43MB가 812KB, 압축하면 267KB가 170KB가 됐습니다. 이건 제가 시킨 일이
+            아닙니다. &ldquo;지금 상태 분석해서 불필요한 기능 없는지 점검해줘&rdquo;라고 했더니 피클이 알아서
+            찾아왔어요. 이런 게 위임의 재미입니다.
+          </p>
+
+          <p>
+            종목을 974개 들고 있는 투자자도 있었어요. 그걸 다 세면 &ldquo;많이 담은 종목&rdquo; 순위가
+            의미 없어집니다. 그래서 기본값을 0.3% 이상 핵심 비중만 보게 바꿨어요. 이런 판단은 숫자를
+            만져본 사람이 해야 해서, 마지막은 제가 골랐습니다.
+          </p>
+
+          <h2 id="s4"><span class="num">04</span>사례 3 — 오래 묵혀둔 정치인 FM 서비스</h2>
+
+          <p>
+            몇 년 묵힌 아이디어가 하나 있었어요. 정치인을 풋볼 매니저의 선수 카드처럼 보여주는
+            서비스입니다. 정치 이야기가 어려운 게 정보가 없어서가 아니라, 재미없게 정리돼 있어서라고
+            생각했거든요.
+          </p>
+
+          <p>
+            이번엔 문장 한 줄로 안 끝났습니다. 기획서 2,200줄, DB 테이블 20개, 1:1 매치업 화면,
+            TypeScript ETL 뼈대까지 나왔어요. 두세 밤에 걸쳐서요. 첫날은 기획서를 받아 읽고 방향을
+            잡았고, 마지막 날은 새벽 두 시에 화면 구현을 시켜서 여섯 시에 빌드 통과 스크린샷을
+            받았습니다.
+          </p>
+
+          <p>
+            중간에 방향을 한 번 크게 바꿨어요. 처음엔 랭킹이랑 인기투표를 넣고 싶었습니다. &ldquo;랭킹만
+            안 세우면 되는 거 아니야?&rdquo;라고 했더니, 공직선거법 조항과 판례를 들고 왔어요. 후보를
+            점수로 줄 세우는 것 자체가 문제가 될 수 있다고요. 그래서 점수 대신 육각형 그림만, 순위 대신
+            팔로우만, 팔로워 수는 비공개로 바꿨습니다.
+          </p>
+
+          <p>
+            이 대화가 제일 재밌었어요. 피클에게 &ldquo;이건 위험한데?&rdquo; 하면 근거를 들고 오고, 제가
+            납득하지 못하면 안 들어갑니다. 결정은 제가 해요. AI가 똑똑해서가 아니라, 물어보면 근거를
+            갖고 오는 게 좋았습니다.
+          </p>
+
+          <p>
+            언어는 TypeScript로 정했어요. Python은 안 씁니다. 데이터 수집도 TypeScript로 갑니다. 나중에
+            무거운 작업이 생기면 Go나 Rust를 붙이겠지만, 지금은 한 언어로 끝내는 게 낫습니다.
+          </p>
+
+          <figure class="fig">
+            <div class="art">
+              <div class="fig-scroll wide">
+                <svg class="fg" viewBox="0 0 720 400" role="img" aria-labelledby="fig2t">
+                  <title id="fig2t">
+                    아침에 도착한 블로그, 13F 트래커, 정치인 FM 카드의 미니 화면 목업 세 개
+                  </title>
+
+                  <!-- A · 블로그 -->
+                  <rect x="12" y="14" width="224" height="336" rx="14" fill="var(--bg-elevated)" stroke="var(--border-strong)" stroke-width="1.2" />
+                  <path d="M12 28a14 14 0 0 1 14-14h196a14 14 0 0 1 14 14v18H12z" fill="var(--bg-sunken)" />
+                  <line x1="12" y1="46" x2="236" y2="46" stroke="var(--border)" />
+                  <circle cx="28" cy="31" r="2.8" fill="var(--border-strong)" />
+                  <circle cx="38" cy="31" r="2.8" fill="var(--border-strong)" />
+                  <circle cx="48" cy="31" r="2.8" fill="var(--border-strong)" />
+                  <text class="t-mono" x="60" y="35">ggebi.github.io</text>
+                  <text class="t-title" x="28" y="72">engineering notes</text>
+                  <text class="t-xs" x="28" y="88">정적 블로그 · Astro</text>
+
+                  <rect x="28" y="100" width="192" height="38" rx="8" fill="var(--bg-sunken)" stroke="var(--border)" />
+                  <text class="t" x="38" y="117">집 와이파이 뜯어고치기 1부</text>
+                  <text class="t-mono" x="38" y="131">2026-11-24 · 6분</text>
+                  <rect x="28" y="144" width="192" height="38" rx="8" fill="var(--bg-sunken)" stroke="var(--border)" />
+                  <text class="t" x="38" y="161">공유기를 하나 더 놓았더니</text>
+                  <text class="t-mono" x="38" y="175">2026-11-23 · 6분</text>
+                  <rect x="28" y="188" width="192" height="38" rx="8" fill="var(--bg-sunken)" stroke="var(--border)" />
+                  <text class="t" x="38" y="205">벽 하나 넘었다고 반 토막</text>
+                  <text class="t-mono" x="38" y="219">2026-11-23 · 6분</text>
+
+                  <rect x="28" y="238" width="34" height="18" rx="9" fill="var(--k1)" fill-opacity="0.1" />
+                  <text class="t-mono" x="45" y="250" text-anchor="middle" fill="var(--k1)">RSS</text>
+                  <rect x="68" y="238" width="52" height="18" rx="9" fill="var(--k1)" fill-opacity="0.1" />
+                  <text class="t-mono" x="94" y="250" text-anchor="middle" fill="var(--k1)">sitemap</text>
+                  <rect x="126" y="238" width="56" height="18" rx="9" fill="var(--k1)" fill-opacity="0.1" />
+                  <text class="t-mono" x="154" y="250" text-anchor="middle" fill="var(--k1)">다크 모드</text>
+
+                  <text class="t-xs" x="28" y="318">글 하나 쓰면 목록 · RSS ·</text>
+                  <text class="t-xs" x="28" y="332">사이트맵에 자동으로 걸립니다.</text>
+
+                  <!-- B · 13F -->
+                  <rect x="248" y="14" width="224" height="336" rx="14" fill="var(--bg-elevated)" stroke="var(--border-strong)" stroke-width="1.2" />
+                  <path d="M248 28a14 14 0 0 1 14-14h196a14 14 0 0 1 14 14v18H248z" fill="var(--bg-sunken)" />
+                  <line x1="248" y1="46" x2="472" y2="46" stroke="var(--border)" />
+                  <circle cx="264" cy="31" r="2.8" fill="var(--border-strong)" />
+                  <circle cx="274" cy="31" r="2.8" fill="var(--border-strong)" />
+                  <circle cx="284" cy="31" r="2.8" fill="var(--border-strong)" />
+                  <text class="t-mono" x="296" y="35">ggebi.github.io/guru-tracker</text>
+                  <text class="t-b" x="264" y="72">13F Tracker</text>
+                  <text class="t-mono-b" x="264" y="98" style="font-size: 17px" fill="var(--k5)">$461.5B</text>
+                  <text class="t-xs" x="264" y="112">10명 합산 · 2026 Q3</text>
+
+                  <rect x="272" y="166" width="24" height="48" rx="4" fill="var(--k1)" fill-opacity="0.35" />
+                  <rect x="310" y="180" width="24" height="34" rx="4" fill="var(--k1)" fill-opacity="0.35" />
+                  <rect x="348" y="154" width="24" height="60" rx="4" fill="var(--k1)" fill-opacity="0.35" />
+                  <rect x="386" y="154" width="24" height="60" rx="4" fill="var(--k5)" fill-opacity="0.55" />
+                  <line x1="264" y1="214" x2="456" y2="214" stroke="var(--border-strong)" />
+                  <text class="t-mono" x="284" y="228" text-anchor="middle">Q4</text>
+                  <text class="t-mono" x="322" y="228" text-anchor="middle">Q1</text>
+                  <text class="t-mono" x="360" y="228" text-anchor="middle">Q2</text>
+                  <text class="t-mono" x="398" y="228" text-anchor="middle">Q3</text>
+
+                  <text class="t" x="264" y="256">알파벳 · 8명이 보유</text>
+                  <text class="t-xs" x="264" y="274">신규 매수 · 확대 · 축소 · 전량 매도</text>
+                  <text class="t-xs" x="264" y="292">관심종목은 브라우저에 저장</text>
+                  <text class="t-xs" x="264" y="318">서버 0원 · 주 2회 갱신</text>
+
+                  <!-- C · PoliScout -->
+                  <rect x="484" y="14" width="224" height="336" rx="14" fill="var(--bg-elevated)" stroke="var(--border-strong)" stroke-width="1.2" />
+                  <path d="M484 28a14 14 0 0 1 14-14h196a14 14 0 0 1 14 14v18H484z" fill="var(--bg-sunken)" />
+                  <line x1="484" y1="46" x2="708" y2="46" stroke="var(--border)" />
+                  <circle cx="500" cy="31" r="2.8" fill="var(--border-strong)" />
+                  <circle cx="510" cy="31" r="2.8" fill="var(--border-strong)" />
+                  <circle cx="520" cy="31" r="2.8" fill="var(--border-strong)" />
+                  <text class="t-mono" x="532" y="35">poliscout.kr</text>
+                  <text class="t-b" x="500" y="72">PoliScout</text>
+                  <text class="t-xs" x="500" y="88">의원 스카우팅 카드</text>
+
+                  <circle cx="596" cy="150" r="44" fill="var(--k2)" fill-opacity="0.06" stroke="var(--k2)" stroke-opacity="0.25" />
+                  <circle cx="596" cy="150" r="22" fill="none" stroke="var(--k2)" stroke-opacity="0.2" stroke-dasharray="3 3" />
+                  <g stroke="var(--k2)" stroke-opacity="0.22">
+                    <path d="M596 106V194M557.9 128l76.2 44M634.1 128l-76.2 44" />
+                  </g>
+                  <polygon points="596,106 634.1,128 634.1,172 596,194 557.9,172 557.9,128" fill="none" stroke="var(--k2)" stroke-opacity="0.5" />
+                  <polygon points="596,110.4 620.8,135.7 630.5,167.6 596,174.2 567.4,166.5 573.1,136.8" fill="var(--k2)" fill-opacity="0.22" stroke="var(--k2)" stroke-width="1.6" />
+
+                  <circle cx="508" cy="216" r="2.6" fill="var(--k2)" />
+                  <text class="t-xs" x="518" y="220">본회의 표결 기록</text>
+                  <circle cx="508" cy="238" r="2.6" fill="var(--k2)" />
+                  <text class="t-xs" x="518" y="242">대표발의 · 공동발의</text>
+                  <circle cx="508" cy="260" r="2.6" fill="var(--k2)" />
+                  <text class="t-xs" x="518" y="264">재산 · 정치자금 공개</text>
+
+                  <rect x="500" y="282" width="192" height="26" rx="13" fill="var(--k2)" fill-opacity="0.1" stroke="var(--k2)" stroke-opacity="0.4" />
+                  <text class="t-mono" x="596" y="299" text-anchor="middle" fill="var(--k2)">1:1 매치업으로 비교</text>
+                  <text class="t-xs" x="500" y="330">점수 · 등급 · 순위 없이 팩트만</text>
+
+                  <!-- 캡션 -->
+                  <text class="t-mono" x="124" y="372" text-anchor="middle" fill="var(--text-faint)">01 · 정적 블로그</text>
+                  <text class="t-mono" x="360" y="372" text-anchor="middle" fill="var(--text-faint)">02 · 13F 트래커</text>
+                  <text class="t-mono" x="596" y="372" text-anchor="middle" fill="var(--text-faint)">03 · 정치인 FM</text>
+                </svg>
+              </div>
+            </div>
+            <figcaption>
+              <b>그림 2 — 아침에 도착한 것들.</b> 셋 다 문장 한 줄이나 한 문단에서 시작했습니다. 화면은
+              전부 직접 그린 SVG고, 외부 차트 라이브러리는 쓰지 않았어요.
+            </figcaption>
+          </figure>
+
+          <h2 id="s5"><span class="num">05</span>교훈 — 저는 디렉터, 구현은 맡긴다</h2>
+
+          <p>
+            세 개를 겪고 나서 경계가 생겼습니다. 제가 결정해야 하는 것과 맡겨도 되는 것이요. 이 선이
+            흐려지면 결과물은 예뻐지는데 제 것이 아니게 됩니다.
+          </p>
+
+          <ul>
+            <li><strong>제가 정한다</strong> — 무엇을 만들지, 누구에게 보여줄지, 어디까지 허용할지, 결과가 맞는지.</li>
+            <li><strong>맡긴다</strong> — 폴더와 설정, 데이터 파싱, 반복 수정, 테스트와 빌드 검증, 문서 정리.</li>
+            <li><strong>애매하다</strong> — &ldquo;이게 맞나&rdquo; 판단. 돈, 법, 개인정보가 걸리면 제가 봅니다.</li>
+          </ul>
+
+          <p>
+            실패도 있었어요. 처음엔 &ldquo;알아서 예쁘게&rdquo;라고 했습니다. 결과물은 예뻤는데 제 취향이
+            아니었어요. 그 뒤로는 색, 문장 길이, 말투까지 예를 들어서 말합니다. &ldquo;딱딱하다&rdquo; 대신
+            &ldquo;이 문장 빼고, 이건 질문으로 바꿔&rdquo;라고요.
+          </p>
+
+          <figure class="fig">
+            <div class="art">
+              <div class="fig-scroll wide">
+                <svg class="fg" viewBox="0 0 720 392" role="img" aria-labelledby="fig3t">
+                  <title id="fig3t">
+                    제가 결정하는 다섯 가지와 피클에게 맡기는 여섯 가지를 나눈 분업 다이어그램
+                  </title>
+
+                  <text class="t-title" x="15" y="20">역할을 나누면 이렇게 됩니다</text>
+                  <text class="t-mono" x="705" y="20" text-anchor="end">같은 화면을 보고, 다른 일을 한다</text>
+
+                  <!-- 왼쪽 -->
+                  <rect x="16" y="44" width="250" height="256" rx="14" fill="var(--k1)" fill-opacity="0.05" stroke="var(--k1)" stroke-opacity="0.3" />
+                  <text class="t-b" x="32" y="72" fill="var(--k1)">제가 결정하는 것</text>
+                  <text class="t-mono" x="250" y="72" text-anchor="end" fill="var(--text-faint)">DIRECTOR</text>
+
+                  <g>
+                    <circle cx="34" cy="97" r="3.4" fill="var(--k1)" />
+                    <text class="t-b" x="46" y="101">방향</text>
+                    <text class="t-xs" x="46" y="115">무엇을 만들지</text>
+                    <circle cx="34" cy="137" r="3.4" fill="var(--k1)" />
+                    <text class="t-b" x="46" y="141">톤</text>
+                    <text class="t-xs" x="46" y="155">말투 · 밀도 · 색</text>
+                    <circle cx="34" cy="177" r="3.4" fill="var(--k1)" />
+                    <text class="t-b" x="46" y="181">권한</text>
+                    <text class="t-xs" x="46" y="195">어디까지 허용할지</text>
+                    <circle cx="34" cy="217" r="3.4" fill="var(--k1)" />
+                    <text class="t-b" x="46" y="221">검수</text>
+                    <text class="t-xs" x="46" y="235">결과가 맞는지</text>
+                    <circle cx="34" cy="257" r="3.4" fill="var(--k1)" />
+                    <text class="t-b" x="46" y="261">승인</text>
+                    <text class="t-xs" x="46" y="275">공개 버튼은 제가</text>
+                  </g>
+
+                  <!-- 오른쪽 -->
+                  <rect x="454" y="44" width="250" height="256" rx="14" fill="var(--k5)" fill-opacity="0.05" stroke="var(--k5)" stroke-opacity="0.3" />
+                  <text class="t-b" x="470" y="72" fill="var(--k5)">맡기는 일</text>
+                  <text class="t-mono" x="688" y="72" text-anchor="end" fill="var(--text-faint)">BUILDER</text>
+
+                  <g>
+                    <circle cx="472" cy="96" r="3.4" fill="var(--k5)" />
+                    <text class="t-b" x="484" y="100">스캐폴딩</text>
+                    <text class="t-xs" x="484" y="113">폴더 · 설정 · 첫 커밋</text>
+                    <circle cx="472" cy="130" r="3.4" fill="var(--k5)" />
+                    <text class="t-b" x="484" y="134">파싱</text>
+                    <text class="t-xs" x="484" y="147">공시 · 공공데이터</text>
+                    <circle cx="472" cy="164" r="3.4" fill="var(--k5)" />
+                    <text class="t-b" x="484" y="168">화면 · 차트</text>
+                    <text class="t-xs" x="484" y="181">SVG 목업까지</text>
+                    <circle cx="472" cy="198" r="3.4" fill="var(--k5)" />
+                    <text class="t-b" x="484" y="202">테스트</text>
+                    <text class="t-xs" x="484" y="215">빌드 · 타입 · 렌더링</text>
+                    <circle cx="472" cy="232" r="3.4" fill="var(--k5)" />
+                    <text class="t-b" x="484" y="236">반복 수정</text>
+                    <text class="t-xs" x="484" y="249">로그 읽고 다시</text>
+                    <circle cx="472" cy="266" r="3.4" fill="var(--k5)" />
+                    <text class="t-b" x="484" y="270">문서</text>
+                    <text class="t-xs" x="484" y="283">기획서 · README</text>
+                  </g>
+
+                  <!-- 화살표 -->
+                  <path d="M272 100H438" stroke="var(--border-strong)" stroke-width="1.6" />
+                  <path d="M446 100l-8-4v8z" fill="var(--border-strong)" />
+                  <text class="t-mono" x="355" y="92" text-anchor="middle" fill="var(--text-faint)">지시</text>
+                  <text class="t-xs" x="355" y="120" text-anchor="middle">무엇을, 어떤 톤으로</text>
+
+                  <path d="M446 242H280" stroke="var(--k1)" stroke-opacity="0.5" stroke-width="1.6" stroke-dasharray="5 4" />
+                  <path d="M272 242l8-4v8z" fill="var(--k1)" fill-opacity="0.6" />
+                  <text class="t-mono" x="355" y="234" text-anchor="middle" fill="var(--text-faint)">피드백</text>
+                  <text class="t-xs" x="355" y="262" text-anchor="middle">이건 아니다</text>
+
+                  <!-- 결과물 -->
+                  <rect x="16" y="320" width="688" height="56" rx="12" fill="var(--bg-sunken)" stroke="var(--border)" />
+                  <text class="t-b" x="32" y="344">결과물</text>
+                  <rect x="110" y="330" width="58" height="22" rx="11" fill="var(--k1)" fill-opacity="0.1" />
+                  <text class="t-mono" x="139" y="345" text-anchor="middle" fill="var(--k1)">블로그</text>
+                  <rect x="176" y="330" width="70" height="22" rx="11" fill="var(--k1)" fill-opacity="0.1" />
+                  <text class="t-mono" x="211" y="345" text-anchor="middle" fill="var(--k1)">13F 트래커</text>
+                  <rect x="254" y="330" width="72" height="22" rx="11" fill="var(--k1)" fill-opacity="0.1" />
+                  <text class="t-mono" x="290" y="345" text-anchor="middle" fill="var(--k1)">PoliScout</text>
+                  <rect x="334" y="330" width="106" height="22" rx="11" fill="var(--k1)" fill-opacity="0.1" />
+                  <text class="t-mono" x="387" y="345" text-anchor="middle" fill="var(--k1)">기획서 · DB 스키마</text>
+                  <text class="t-xs" x="688" y="345" text-anchor="end">그동안 저는 잤습니다</text>
+                  <text class="t-xs" x="32" y="364">화면은 전부 직접 그린 SVG고, 차트 라이브러리는 쓰지 않았습니다.</text>
+                </svg>
+              </div>
+            </div>
+            <figcaption>
+              <b>그림 3 — 경계.</b> 왼쪽 다섯 개는 제가 정하고, 오른쪽 여섯 개는 맡깁니다. 이 선이
+              흐려지면 결과물은 예뻐지는데 제 것이 아니게 됩니다.
+            </figcaption>
+          </figure>
+
+          <section class="widget" id="w-say">
+            <div class="widget-head">
+              <p class="widget-kicker">widget 02 · 지시문</p>
+              <h3>같은 요청, 한 줄 차이</h3>
+              <p>
+                13F 트래커를 피클에게 맡길 때 실제로 던진 문장입니다. 두 버튼을 눌러서 무엇이 달라지는지
+                보세요.
+              </p>
+            </div>
+            <div class="widget-body">
+              <div class="seg" role="group" aria-label="지시문 비교">
+                <button type="button" data-say="bad" data-on="false" aria-pressed="false">한 줄로 던졌을 때</button>
+                <button type="button" data-say="good" data-on="true" aria-pressed="true">빠진 것까지 적었을 때</button>
+              </div>
+
+              <div class="say" data-panel="bad" hidden>
+                <p class="say-label">요청</p>
+                <p class="say-text">&ldquo;13F 트래커 하나 만들어줘. 예쁘게.&rdquo;</p>
+                <p class="say-result">
+                  돌아온 것: <b>그럴듯한 데모.</b> 데이터는 가짜, 차트는 라이브러리 기본값, 모바일에서는
+                  표가 잘립니다.
+                </p>
+              </div>
+
+              <div class="say" data-panel="good">
+                <p class="say-label">요청</p>
+                <ul class="say-list">
+                  <li>공시 데이터로 유명 투자자 10명의 분기 포트폴리오를 보여줄 것</li>
+                  <li>서버 없이 정적 파일로. 일주일에 두 번만 갱신</li>
+                  <li>4분기 추이 차트는 라이브러리 없이 SVG로</li>
+                  <li>데이터는 한 곳에만 저장하고, 읽을 때 색인을 붙일 것</li>
+                  <li>모바일 390px에서 가로 스크롤이 없어야 함</li>
+                  <li>배포는 내가 확인한 뒤에</li>
+                </ul>
+                <p class="say-result">
+                  돌아온 것: <b>바로 배포할 수 있는 사이트.</b> 검수에서 고친 건 문구 두 줄이었습니다.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <p class="beat">좋은 지시는 길지 않아요. 대신 빠진 게 없습니다.</p>
+
+          <h2 id="s6"><span class="num">06</span>어디서 브레이크를 거는가</h2>
+
+          <p>
+            아무리 편해도 다 맡기진 않습니다. 멈추는 지점을 정해뒀어요. 돈이 나가는 일, 남에게 가는
+            메시지, 공공기관 신청, 삭제와 취소. 이 네 가지는 피클이 실행 전에 무조건 저한테 물어봅니다.
+          </p>
+
+          <p>
+            반대로 마음껏 시키는 건 읽기, 초안, 정리, 조사입니다. 잘못해도 되돌릴 수 있는 일이니까요.
+            배포도 같은 원칙입니다. 코드는 피클이 알아서 정리해도, 공개 버튼은 제가 누릅니다.
+          </p>
+
+          <figure class="fig">
+            <div class="art">
+              <div class="fig-scroll wide">
+                <svg class="fg" viewBox="0 0 720 280" role="img" aria-labelledby="fig4t">
+                  <title id="fig4t">
+                    아이디어에서 초안, 검수, 수정을 거쳐 승인 후 배포로 이어지는 흐름과 멈추는 지점
+                  </title>
+
+                  <rect x="159" y="20" width="402" height="34" rx="8" fill="var(--k5)" fill-opacity="0.08" />
+                  <text class="t-mono" x="172" y="42" fill="var(--k5)">피클이 밤에 하는 일</text>
+                  <rect x="585" y="20" width="118" height="34" rx="8" fill="var(--k1)" fill-opacity="0.1" />
+                  <text class="t-mono" x="644" y="42" text-anchor="middle" fill="var(--k1)">제가 아침에</text>
+
+                  <!-- 1 -->
+                  <rect x="17" y="88" width="118" height="68" rx="12" fill="var(--bg-sunken)" stroke="var(--border-strong)" />
+                  <text class="t-b" x="76" y="118" text-anchor="middle">아이디어</text>
+                  <text class="t-xs" x="76" y="136" text-anchor="middle">한 줄</text>
+
+                  <!-- 2 -->
+                  <rect x="159" y="88" width="118" height="68" rx="12" fill="var(--k5)" fill-opacity="0.07" stroke="var(--k5)" stroke-opacity="0.45" />
+                  <text class="t-b" x="218" y="118" text-anchor="middle">초안</text>
+                  <text class="t-xs" x="218" y="136" text-anchor="middle">피클</text>
+
+                  <!-- 3 -->
+                  <rect x="301" y="88" width="118" height="68" rx="12" fill="var(--k1)" fill-opacity="0.07" stroke="var(--k1)" stroke-opacity="0.45" />
+                  <text class="t-b" x="360" y="118" text-anchor="middle">검수</text>
+                  <text class="t-xs" x="360" y="136" text-anchor="middle">나</text>
+
+                  <!-- 4 -->
+                  <rect x="443" y="88" width="118" height="68" rx="12" fill="var(--k5)" fill-opacity="0.07" stroke="var(--k5)" stroke-opacity="0.45" />
+                  <text class="t-b" x="502" y="118" text-anchor="middle">고치기</text>
+                  <text class="t-xs" x="502" y="136" text-anchor="middle">피클</text>
+
+                  <!-- 5 -->
+                  <rect x="585" y="88" width="118" height="68" rx="12" fill="var(--k1)" fill-opacity="0.07" stroke="var(--k1)" stroke-opacity="0.45" />
+                  <text class="t-b" x="644" y="118" text-anchor="middle">승인 후 배포</text>
+                  <text class="t-xs" x="644" y="136" text-anchor="middle">나</text>
+
+                  <!-- 화살표 -->
+                  <path d="M137 122h16" stroke="var(--border-strong)" stroke-width="1.6" />
+                  <path d="M157 122l-7-3.6v7.2z" fill="var(--border-strong)" />
+                  <path d="M279 122h16" stroke="var(--border-strong)" stroke-width="1.6" />
+                  <path d="M299 122l-7-3.6v7.2z" fill="var(--border-strong)" />
+                  <path d="M421 122h16" stroke="var(--border-strong)" stroke-width="1.6" />
+                  <path d="M441 122l-7-3.6v7.2z" fill="var(--border-strong)" />
+
+                  <!-- 멈추는 지점 -->
+                  <path d="M574 82V162" stroke="var(--k6)" stroke-width="1.8" stroke-dasharray="5 4" />
+                  <rect x="552" y="164" width="44" height="18" rx="9" fill="var(--k6)" fill-opacity="0.12" />
+                  <text class="t-mono-b" x="574" y="177" text-anchor="middle" fill="var(--k6)">STOP</text>
+                  <text class="t-xs" x="574" y="198" text-anchor="middle">제가 눌러야 넘어감</text>
+
+                  <!-- 루프 -->
+                  <path d="M360 158v34H218v-32" stroke="var(--k1)" stroke-opacity="0.45" stroke-width="1.6" stroke-dasharray="5 4" fill="none" />
+                  <path d="M218 152l-4 9h8z" fill="var(--k1)" fill-opacity="0.55" />
+                  <text class="t-mono" x="289" y="186" text-anchor="middle" fill="var(--text-faint)">다시 만들어달라</text>
+
+                  <text class="t" x="360" y="248" text-anchor="middle">
+                    수정은 두 번, 많으면 세 번. 그 이상 돌면 지시가 틀린 겁니다.
+                  </text>
+                  <text class="t-xs" x="360" y="266" text-anchor="middle">
+                    세 번째에도 안 되면 멈추고, 요구사항을 다시 씁니다.
+                  </text>
+                </svg>
+              </div>
+            </div>
+            <figcaption>
+              <b>그림 4 — 브레이크.</b> 밤에는 초안과 수정까지만 갑니다. 마지막 칸은 제가 아침에
+              누릅니다. 이 선 하나 때문에 나머지를 마음 놓고 맡길 수 있습니다.
+            </figcaption>
+          </figure>
+
+          <p>
+            이 선이 있어서 오히려 더 맡깁니다. 어디까지 맡겨도 되는지 알면, 나머지는 신경을 안 써도
+            되니까요. 규칙이 없으면 매번 판단해야 하고, 매번 판단하면 결국 제가 다 하게 됩니다.
+          </p>
+
+          <p class="beat">위임은 손을 떼는 일이 아니라, 멈출 곳을 정하는 일입니다.</p>
+
+          <h2 id="s7"><span class="num">07</span>그래서 요즘은</h2>
+
+          <p>
+            돌아보면 달라진 건 도구가 아니라 순서였어요. 아이디어가 생기면 폴더를 만드는 대신 피클에게 문장을
+            던집니다. 아침에 결과물을 보고, 마음에 안 드는 부분만 다시 말합니다. 그 사이에 제가 한 일은
+            자는 것과 출근하는 것이 전부입니다.
+          </p>
+
+          <p>
+            다음에 할 일은 정치인 FM 서비스의 데이터 수집입니다. 그것도 아마 밤에 던지고 아침에 볼
+            겁니다. 다만 이번엔 처음부터 지시문을 길게 쓰지는 않을 거예요. 필요한 것만 빠짐없이 적는
+            정도로요.
+          </p>
+
+          <p>
+            묵혀둔 아이디어가 하나 있다면, 오늘 밤에 피클(Pickle)에게 문장 한 줄로 던져보세요. 내일 아침에 뭐가 와 있는지
+            보는 게 은근히 재밌습니다. 물론 처음 몇 번은 실망할 거예요. 저도 그랬고요. 대신 고치는
+            방법은 금방 배웁니다.
+          </p>
+
+          <div class="aside">
+            <strong>이 글은 세 편 중 두 번째입니다 —</strong> 첫 편
+            <a href="/notes/miniapp-context/">&ldquo;피클 쓰면서 느낀 한계, 미니앱 하나로
+            해결했다&rdquo;</a>에서는 대화창 밖에 보드를 하나 두고, 같은
+            설명을 세 번 하지 않게 된 이야기를 다뤘습니다. 이번 편은 그 보드에 쌓인 일을 누가 하는지에
+            대한 이야기예요. 마지막 편
+            <a href="/notes/pickle-guardrails/">&ldquo;피클한테 내 계정 다 맡겨도 될까?&rdquo;</a>에서는
+            그렇게 맡긴 일에 어디까지 권한을 줄지 정한 이야기입니다.
+          </div>
+
+          <div class="aside">
+            <strong>이 블로그의 다른 글 —</strong>
+            <a href="/notes/home-mesh-topology/">집 와이파이 뜯어고치기 1부</a> ·
+            <a href="/notes/wifi-attenuation-tcp/">2부</a>. 집 안의 배선과 전파를 끝까지 따라가 본 글입니다.
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <div class="foot-inner">
+        <span>© 2026 ggebi</span>
+        <nav>
+          <a href="/">글</a>
+          <a href="/rss.xml">RSS</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        'use strict';
+
+        var root = document.documentElement;
+
+        /* ---------------- 테마 ---------------- */
+        var toggle = document.getElementById('theme-toggle');
+        function paintToggle() {
+          var dark = root.dataset.theme === 'dark';
+          toggle.setAttribute('aria-label', dark ? '라이트 모드로 전환' : '다크 모드로 전환');
+        }
+        paintToggle();
+        toggle.addEventListener('click', function () {
+          var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+          root.dataset.theme = next;
+          try {
+            localStorage.setItem('theme', next);
+          } catch (e) {}
+          paintToggle();
+        });
+
+        /* ---------------- 읽기 진행률 ---------------- */
+        var bar = document.getElementById('progress-bar');
+        function onScroll() {
+          var doc = document.documentElement;
+          var max = doc.scrollHeight - doc.clientHeight;
+          var p = max > 0 ? (doc.scrollTop || 0) / max : 0;
+          bar.style.width = Math.min(100, Math.max(0, p * 100)).toFixed(2) + '%';
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
+        onScroll();
+
+        /* ---------------- 위젯 1: 시간 비교 ---------------- */
+        var rows = [].slice.call(document.querySelectorAll('.cmp-row'));
+        var segBtns = [].slice.call(document.querySelectorAll('#w-time .seg button'));
+        var totalHours = document.getElementById('cmp-hours');
+        var totalStam = document.getElementById('cmp-stam');
+        var verdict = document.getElementById('cmp-verdict');
+        var mode = 'direct';
+        var MAX_H = 14;
+
+        function pct(hours) {
+          var r = Math.min(1, Math.max(0, hours / MAX_H));
+          return 5 + 95 * Math.pow(r, 0.62);
+        }
+
+        function paint() {
+          var hours = 0;
+          var stam = 0;
+
+          rows.forEach(function (row) {
+            var h = parseFloat(row.dataset[mode]);
+            var s = parseFloat(row.dataset[mode === 'direct' ? 'sd' : 'sg']);
+            var other = parseFloat(row.dataset[mode === 'direct' ? 'delegate' : 'direct']);
+            hours += h;
+            stam += s;
+
+            row.querySelector('.cmp-fill').style.width = pct(h).toFixed(1) + '%';
+            row.querySelector('.cmp-ghost').style.left = pct(other).toFixed(1) + '%';
+            row.querySelector('.cmp-val b').textContent = h + '시간';
+            row.querySelector('.cmp-val em').textContent = '체력 ' + s + '/5';
+            row.classList.toggle('is-delegate', mode === 'delegate');
+          });
+
+          totalHours.textContent = hours + '시간';
+          totalStam.textContent = (stam / rows.length).toFixed(1) + '/5';
+
+          verdict.innerHTML =
+            mode === 'direct'
+              ? '<b>6시간짜리 일이 ' + hours + '시간이 됩니다.</b> 주말 두 번이 사라지고, 대개 첫 주에 포기합니다.'
+              : '<b>같은 일이 ' + hours + '시간이 됩니다.</b> 검수 시간까지 넣은 값이에요. 대신 지시를 제대로 써야 합니다.';
+        }
+
+        segBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            mode = btn.dataset.mode;
+            segBtns.forEach(function (b) {
+              var on = b === btn;
+              b.dataset.on = on ? 'true' : 'false';
+              b.setAttribute('aria-pressed', on ? 'true' : 'false');
+            });
+            paint();
+          });
+        });
+
+        paint();
+
+        /* ---------------- 위젯 2: 지시문 ---------------- */
+        var sayBtns = [].slice.call(document.querySelectorAll('#w-say .seg button'));
+        var panels = [].slice.call(document.querySelectorAll('#w-say .say'));
+
+        sayBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            sayBtns.forEach(function (b) {
+              var on = b === btn;
+              b.dataset.on = on ? 'true' : 'false';
+              b.setAttribute('aria-pressed', on ? 'true' : 'false');
+            });
+            panels.forEach(function (p) {
+              if (p.dataset.panel === btn.dataset.say) {
+                p.removeAttribute('hidden');
+              } else {
+                p.setAttribute('hidden', '');
+              }
+            });
+          });
+        });
+
+        /* 넓은 그림은 처음에 가운데가 보이게 (좁은 화면에서 빈 모서리 대신 중심) */
+        function centerFigs() {
+          [].forEach.call(document.querySelectorAll('.fig-scroll[data-center]'), function (el) {
+            el.scrollLeft = Math.max(0, (el.scrollWidth - el.clientWidth) / 2);
+          });
+        }
+        centerFigs();
+        window.addEventListener('load', centerFigs);
+      })();
+    </script>
+  </body>
+</html>

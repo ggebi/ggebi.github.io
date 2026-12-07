@@ -65,4 +65,31 @@ export const notes: StandaloneNote[] = [
     tags: ['ai', 'workflow', 'agent'],
     lang: 'ko',
   },
+  {
+    url: '/notes/miniapp-context/',
+    title: '피클 쓰면서 느낀 한계, 미니앱 하나로 해결했다',
+    description:
+      'AI 비서와 대화하다 보면 며칠 전에 정한 조건이 채팅창 위로 밀려 사라집니다. 더 긴 프롬프트 대신 대화창 밖에 체크박스 보드 하나를 깔았더니, 같은 설명을 세 번 하던 일이 줄었어요. 채팅은 지금 하는 지시, 보드는 지금까지 정해진 상태 — 그림 네 장과 직접 눌러보는 카드로 정리한 글.',
+    pubDate: new Date('2026-12-07'),
+    tags: ['ai', 'workflow', 'context'],
+    lang: 'ko',
+  },
+  {
+    url: '/notes/night-builder/',
+    title: '자고 일어났더니 피클(Pickle)이 사이트 3개를 짜놨다',
+    description:
+      '아이디어는 있는데 밤에 코드를 짤 체력이 없었습니다. 그래서 자기 전에 AI 비서에게 문장 한 줄을 던져두고 아침에 결과물을 받았어요. 정적 블로그, 13F 트래커, 정치인 FM 서비스까지 세 프로젝트로 확인한 위임의 경계와, 직접 짤 때와 맡길 때의 시간을 비교하는 위젯을 담았습니다.',
+    pubDate: new Date('2026-12-07'),
+    tags: ['ai', 'side-project', 'automation'],
+    lang: 'ko',
+  },
+  {
+    url: '/notes/pickle-guardrails/',
+    title: '피클(Pickle)한테 내 계정 다 맡겨도 될까? — 내가 정한 4가지 권한 선',
+    description:
+      '조회와 초안은 알아서, 결제와 발신은 내 승인 후에. 일정·메일·쇼핑·코드까지 AI 비서에게 맡기면서 정한 네 가지 권한 선과, 밤새 도는 자동화에서 인증이 걸리는 현실, 지금 하려는 일을 맡겨도 되는지 등급을 매겨보는 위젯을 정리했습니다.',
+    pubDate: new Date('2026-12-07'),
+    tags: ['ai', 'privacy', 'guardrails'],
+    lang: 'ko',
+  },
 ];
