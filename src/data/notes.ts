@@ -92,4 +92,13 @@ export const notes: StandaloneNote[] = [
     tags: ['ai', 'privacy', 'guardrails'],
     lang: 'ko',
   },
+  {
+    url: '/notes/ai-assistants-4way/',
+    title: 'AI 비서 넷을 다 켜봤습니다 — 피클(Pickle)·닷츠·뮤즈·듀엣, 결국 선은 일상과 업무 사이',
+    description:
+      '피클(Pickle), 오픈AI 닷츠, 메타 뮤즈, 클로드 듀엣을 같은 일에 써보고 정리했습니다. 결국 갈린 건 성능이 아니라 맥락과 실행 범위였습니다. 목적별 매칭 진단기와 데이터 배치 지도도 함께 넣었어요.',
+    pubDate: new Date('2026-12-13'),
+    tags: ['ai', 'assistant', 'review'],
+    lang: 'ko',
+  },
 ];
