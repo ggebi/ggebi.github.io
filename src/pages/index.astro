@@ -8,6 +8,8 @@ import { allPosts } from '../lib/posts';
 
 const posts = await allPosts();
 const [latest, ...rest] = posts;
+// 큰 카드는 한 줄에 둘, 작은 카드는 셋이다. 글이 늘어도 마지막 줄이 비지 않게 큰 카드 수를 정한다.
+const wide = ((rest.length * 2) % 3) * 2;
 
 const counts = topics
   .map((topic) => ({ topic, count: posts.filter((p) => p.topic.key === topic.key).length }))
@@ -42,7 +44,7 @@ const counts = topics
         <PostCard post={latest} posts={posts} size="lg" />
         <div class="cards home">
           {rest.map((post, i) => (
-            <PostCard post={post} posts={posts} size={i < 2 ? 'md' : 'sm'} />
+            <PostCard post={post} posts={posts} size={i < wide ? 'md' : 'sm'} />
           ))}
         </div>
       </>
