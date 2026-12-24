@@ -1,0 +1,64 @@
+---
+import { SITE_TAGLINE, SITE_TITLE } from '../consts';
+
+interface Props {
+  /** 지금 보고 있는 메뉴. */
+  section?: 'posts' | 'tags';
+  /** 독립 HTML 글은 자기 스크립트로 #theme-toggle 을 다룬다. 그때는 false 로 둔다. */
+  bindToggle?: boolean;
+}
+
+const { section, bindToggle = true } = Astro.props;
+const here = (name: Props['section'], path: string) =>
+  Astro.url.pathname === path ? 'page' : section === name ? 'true' : undefined;
+---
+
+<header class="site-header">
+  <div class="site-bar">
+    <a class="brand" href="/">{SITE_TITLE}<span>{SITE_TAGLINE}</span></a>
+    <nav class="site-nav" aria-label="주 메뉴">
+      <a href="/" aria-current={here('posts', '/')}>글</a>
+      <a href="/tags/" aria-current={here('tags', '/tags/')}>태그</a>
+      <a href="/rss.xml">RSS</a>
+    </nav>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="테마 전환">
+      <svg class="to-dark" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1Z"></path>
+      </svg>
+      <svg class="to-light" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.2"></circle>
+        <path
+          d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"
+        ></path>
+      </svg>
+    </button>
+  </div>
+</header>
+
+{
+  bindToggle && (
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        var button = document.getElementById('theme-toggle');
+
+        function render() {
+          var dark = root.dataset.theme === 'dark';
+          button.setAttribute('aria-label', dark ? '라이트 모드로 전환' : '다크 모드로 전환');
+          button.setAttribute('title', dark ? '라이트 모드' : '다크 모드');
+        }
+
+        button.addEventListener('click', function () {
+          var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+          root.dataset.theme = next;
+          try {
+            localStorage.setItem('theme', next);
+          } catch (e) {}
+          render();
+        });
+
+        render();
+      })();
+    </script>
+  )
+}

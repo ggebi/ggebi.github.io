@@ -1,0 +1,191 @@
+/* ------------------------------------------------------------------
+   디자인 토큰. 라이트/다크 두 벌과 주제 색만 여기서 바꾼다.
+
+   독립 HTML 글(public/notes)도 같은 변수 이름을 쓴다. 글 안의 <style> 은 낮은 계층
+   (@layer note)에 들어가므로, 여기 값이 그림과 위젯까지 그대로 적용된다.
+   ------------------------------------------------------------------ */
+
+:root {
+  color-scheme: light;
+
+  --font-sans:
+    'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',
+    'Segoe UI', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+  --font-kr: var(--font-sans);
+  --font-code:
+    ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', 'D2Coding',
+    'Pretendard Variable', monospace;
+  /* 그림과 위젯의 작은 이름표. 코드가 아니라 글이라서 본문 글꼴을 쓴다. */
+  --font-mono: var(--font-sans);
+
+  --bg: #f3f2f6;
+  --bg-elevated: #ffffff;
+  --bg-sunken: #f5f4f8;
+  --bg-press: #efedf5;
+  --text: #22212b;
+  --text-muted: #504e5f;
+  --text-faint: #5f5c6b;
+  --border: #e6e4ec;
+  --border-strong: #cbc8d5;
+
+  --warn: #824c07;
+  --warn-soft: #fdf0d8;
+  --bad: #ab2826;
+  --bad-soft: #fce7e4;
+  --ok: #3f690f;
+  --ok-soft: #edf5dc;
+
+  --k1: #2f59b9;
+  --k2: #6845c4;
+  --k3: #a62b62;
+  --k4: #875300;
+  --k5: #08655b;
+  --k6: #aa332b;
+  --k7: #9a4610;
+  --k8: #0a667d;
+
+  --radius: 14px;
+  --radius-lg: 24px;
+  --shadow: 0 1px 2px rgb(52 44 92 / 0.05), 0 10px 28px -12px rgb(52 44 92 / 0.14);
+  --shadow-up: 0 2px 4px rgb(52 44 92 / 0.05), 0 22px 44px -16px rgb(52 44 92 / 0.24);
+
+  /* 본문 한 줄 폭과 그림 폭. 그림은 글보다 넓게 펼친다. */
+  --text-w: 42.5rem;
+  --wide-w: 56.25rem;
+  --page-w: 71.75rem;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #171826;
+  --bg-elevated: #212336;
+  --bg-sunken: #1b1c2d;
+  --bg-press: #2c2f47;
+  --text: #ecebf4;
+  --text-muted: #c8c6d8;
+  --text-faint: #b5b3c9;
+  --border: #32344b;
+  --border-strong: #4c4f6b;
+
+  --warn: #f0b862;
+  --warn-soft: #3a3032;
+  --bad: #ff9c96;
+  --bad-soft: #402b38;
+  --ok: #b2d873;
+  --ok-soft: #2d3834;
+
+  --k1: #94b7ff;
+  --k2: #c1b0ff;
+  --k3: #f78bbd;
+  --k4: #f4c04f;
+  --k5: #57d1bd;
+  --k6: #ff8f88;
+  --k7: #ffa768;
+  --k8: #5bcfe8;
+
+  --shadow: 0 1px 2px rgb(8 8 20 / 0.3), 0 12px 30px -12px rgb(8 8 20 / 0.6);
+  --shadow-up: 0 2px 4px rgb(8 8 20 / 0.3), 0 24px 48px -16px rgb(8 8 20 / 0.8);
+}
+
+/* ---------- 그림 색 ----------
+   위의 k1~k8, ok, warn, bad 는 글자로 읽을 수 있게 진하다. 그림(svg.fg) 속 도형과 위젯 막대는
+   조금 밝게, 반투명한 넓은 바탕은 맑게 쓴다. fill="var(--k1)" 같은 속성은 그 도형에 정한
+   값을 따른다. */
+
+:root[data-theme='light']
+  :is(.fg :is(rect, circle, path, line, g[stroke]), .cmp-fill, .cmp-legend .sw, .score-fill) {
+  --k1: #4374dc;
+  --k2: #8160e2;
+  --k3: #d34d87;
+  --k4: #c4820c;
+  --k5: #0e8576;
+  --k6: #d5504a;
+  --k7: #d36a26;
+  --k8: #178bab;
+  --ok: #5a901d;
+  --warn: #c4820c;
+  --bad: #cf4641;
+}
+:root[data-theme='light'] .fg [fill-opacity] {
+  --k1: #5a8bf0;
+  --k2: #8c70ec;
+  --k3: #f0719f;
+  --k4: #f5b52e;
+  --k5: #2bb5a3;
+  --k6: #ee635b;
+  --k7: #f5914a;
+  --k8: #3fb2da;
+  --ok: #86c440;
+  --warn: #f5b52e;
+  --bad: #ee635b;
+}
+/* <g class="k1"> 로 묶음에 색을 준 그림은 --c 를 도형마다 다시 정해야 위 값이 닿는다. */
+.fg .k1 * { --c: var(--k1); }
+.fg .k2 * { --c: var(--k2); }
+.fg .k3 * { --c: var(--k3); }
+.fg .k4 * { --c: var(--k4); }
+.fg .k5 * { --c: var(--k5); }
+.fg .k6 * { --c: var(--k6); }
+.fg .k7 * { --c: var(--k7); }
+.fg .k8 * { --c: var(--k8); }
+
+/* ---------- 주제 색 (src/data/topics.ts 의 key) ----------
+   tone 은 글자와 표시, soft 는 넓은 바탕, line 은 형광펜과 얇은 선. */
+
+:root,
+[data-topic] {
+  --tone: #55536b;
+  --tone-soft: #e9e8f0;
+  --tone-line: #c5c3d2;
+  --accent: var(--tone);
+  --accent-soft: var(--tone-soft);
+  --accent-line: var(--tone-line);
+}
+[data-topic='ai'] {
+  --tone: #0b786e;
+  --tone-soft: #dcf0ec;
+  --tone-line: #a3d8d0;
+}
+[data-topic='network'] {
+  --tone: #664bcb;
+  --tone-soft: #eae5fb;
+  --tone-line: #c9bcf4;
+}
+[data-topic='backend'] {
+  --tone: #b9366d;
+  --tone-soft: #fbe5ed;
+  --tone-line: #f0bacf;
+}
+[data-topic='blog'] {
+  --tone: #875900;
+  --tone-soft: #faecca;
+  --tone-line: #ecd08b;
+}
+
+:root[data-theme='dark'],
+:root[data-theme='dark'] [data-topic] {
+  --tone: #b9b7cd;
+  --tone-soft: #2d2f45;
+  --tone-line: #55587a;
+}
+:root[data-theme='dark'] [data-topic='ai'] {
+  --tone: #63d3c4;
+  --tone-soft: #1f3c46;
+  --tone-line: #2f6f70;
+}
+:root[data-theme='dark'] [data-topic='network'] {
+  --tone: #b8a6ff;
+  --tone-soft: #312c55;
+  --tone-line: #5d509b;
+}
+:root[data-theme='dark'] [data-topic='backend'] {
+  --tone: #ff9fc2;
+  --tone-soft: #412a45;
+  --tone-line: #84486a;
+}
+:root[data-theme='dark'] [data-topic='blog'] {
+  --tone: #f2c45f;
+  --tone-soft: #3b3338;
+  --tone-line: #7a6237;
+}

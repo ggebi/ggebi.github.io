@@ -1,0 +1,15 @@
+<svg class="cv" viewBox="0 0 480 300">
+  <!-- 전용 표지가 없는 글에 쓴다. 바탕은 글의 주제 색을 따른다. -->
+  <path fill="var(--tone-soft)" d="M0 0h480v300H0z"/>
+  <circle cx="370" cy="78" r="126" class="wash"/>
+  <g transform="rotate(-4 200 160)">
+    <g class="sh"><rect class="card" x="82" y="58" width="196" height="204" rx="24"/></g>
+    <rect x="108" y="88" width="104" height="13" rx="6.500" class="ink" opacity=".78"/>
+    <g class="tx"><rect x="108" y="118" width="144" height="10" rx="5"/><rect x="108" y="140" width="144" height="10" rx="5"/><rect x="108" y="162" width="88" height="10" rx="5"/></g>
+    <rect x="108" y="192" width="144" height="44" rx="13" class="tx" opacity=".5"/><rect x="122" y="209" width="70" height="10" rx="5" fill="var(--c-violet)"/>
+  </g>
+  <path d="M322 118l66 40-58 62" fill="none" stroke="var(--cv-on)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+  <g class="a" style="--a:bob"><rect class="sh" x="296" y="92" width="52" height="52" rx="17" fill="var(--c-yellow)"/></g>
+  <g class="a" style="--a:bob;--d:.35s"><circle class="sh" cx="390" cy="158" r="29" fill="var(--c-pink)"/></g>
+  <g class="a" style="--a:bob;--d:.7s"><rect class="sh" x="302" y="194" width="58" height="48" rx="17" fill="var(--c-teal)"/></g>
+</svg>

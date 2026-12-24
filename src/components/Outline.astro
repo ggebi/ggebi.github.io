@@ -1,0 +1,73 @@
+---
+import type { OutlineItem } from '../lib/note-html';
+
+interface Props {
+  items: OutlineItem[];
+  lang?: 'ko' | 'en';
+}
+
+const { items, lang = 'ko' } = Astro.props;
+const label = lang === 'en' ? 'Contents' : '목차';
+---
+
+{/* 넓은 화면에서는 옆에 붙어 다니고, 좁은 화면에서는 접힌 상자로 보인다. */}
+{
+  items.length > 1 && (
+    <details class="outline" open>
+      <summary>{label}</summary>
+      <nav aria-label={label}>
+        <ol>
+          {items.map((item) => (
+            <li>
+              <a href={`#${item.id}`}>
+                {item.num && <b>{item.num}</b>}
+                {item.html ? <span set:html={item.html} /> : <span>{item.text}</span>}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </details>
+  )
+}
+<script is:inline>
+  (function () {
+    var box = document.querySelector('.outline');
+    if (!box) return;
+
+    // 좁은 화면에서는 접어 둔다. (자바스크립트가 없으면 펼친 채로 남는다)
+    var wide = window.matchMedia('(min-width: 73.75rem)');
+    function fold() {
+      box.open = wide.matches;
+    }
+    fold();
+    wide.addEventListener('change', fold);
+
+    var links = Array.prototype.slice.call(box.querySelectorAll('a'));
+
+    // 지금 읽는 절을 표시한다.
+    document.addEventListener('DOMContentLoaded', function () {
+      var heads = links.map(function (a) {
+        return document.getElementById(decodeURIComponent(a.hash.slice(1)));
+      });
+      function mark() {
+        var now = -1;
+        heads.forEach(function (h, i) {
+          if (h && h.getBoundingClientRect().top < 160) now = i;
+        });
+        links.forEach(function (a, i) {
+          if (i === now) a.setAttribute('aria-current', 'true');
+          else a.removeAttribute('aria-current');
+        });
+      }
+      window.addEventListener('scroll', mark, { passive: true });
+      mark();
+    });
+
+    links.forEach(function (a) {
+      a.addEventListener('click', function () {
+        if (!wide.matches) box.open = false;
+      });
+    });
+  })();
+</script>

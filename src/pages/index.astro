@@ -1,51 +1,51 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
 import { SITE_DESCRIPTION } from '../consts';
-import { notes } from '../data/notes';
-import { postUrl, shortDate } from '../lib/format';
+import { topics } from '../data/topics';
+import { tagUrl } from '../lib/format';
+import { allPosts } from '../lib/posts';
 
-// 초안(draft: true)은 빌드 결과에 넣지 않는다. 로컬 `npm run dev` 에서만 보인다.
-const posts = (await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft)).sort(
-  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
-);
+const posts = await allPosts();
+const [latest, ...rest] = posts;
 
-// 마크다운 글과 독립 HTML 글(src/data/notes.ts)을 한 목록으로 합친다.
-// sort 는 안정 정렬이라 날짜가 같으면 이 배열 순서(독립 글이 위)가 그대로 남는다.
-const entries = [
-  ...notes.map((note) => ({ ...note })),
-  ...posts.map((post) => ({
-    url: postUrl(post.id),
-    title: post.data.title,
-    description: post.data.description,
-    pubDate: post.data.pubDate,
-    lang: post.data.lang,
-  })),
-].sort((a, b) => b.pubDate.valueOf() - a.pubDate.valueOf());
+const counts = topics
+  .map((topic) => ({ topic, count: posts.filter((p) => p.topic.key === topic.key).length }))
+  .filter(({ count }) => count > 0);
 ---
 
-<BaseLayout description={SITE_DESCRIPTION}>
-  <section class="page-intro">
+<BaseLayout description={SITE_DESCRIPTION} section="posts">
+  <section class="intro">
     <h1>쓰고 싶은 것들을 적어 둡니다</h1>
     <p>
       만들면서 부딪힌 문제, 그 문제를 푼 방식, 그리고 다시 같은 문제를 만났을 때 꺼내 볼 기록.
       백엔드와 인프라가 주된 자리이고, 가끔은 도구 이야기가 섞입니다.
     </p>
+    {
+      counts.length > 1 && (
+        <ul class="topics" aria-label="주제">
+          {counts.map(({ topic, count }) => (
+            <li>
+              <a href={tagUrl(topic.tag!)} data-topic={topic.key}>
+                {topic.label} <b>{count}</b>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
   </section>
 
   {
-    entries.length > 0 ? (
-      <ul class="post-list">
-        {entries.map((entry) => (
-          <li>
-            <a href={entry.url}>
-              <time datetime={entry.pubDate.toISOString()}>{shortDate(entry.pubDate, entry.lang)}</time>
-              <span class="post-title">{entry.title}</span>
-              <span class="post-desc">{entry.description}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
+    latest ? (
+      <>
+        <PostCard post={latest} posts={posts} size="lg" />
+        <div class="cards home">
+          {rest.map((post, i) => (
+            <PostCard post={post} posts={posts} size={i < 2 ? 'md' : 'sm'} />
+          ))}
+        </div>
+      </>
     ) : (
       <div class="empty-state">
         <strong>아직 올린 글이 없습니다.</strong>

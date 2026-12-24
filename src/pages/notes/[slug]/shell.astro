@@ -1,0 +1,106 @@
+---
+/**
+ * 독립 HTML 글에 입히는 공통 틀.
+ *
+ * 본문·그림·위젯은 `public/notes/<slug>/index.html` 의 원문을 그대로 쓰고, 메뉴와 표지,
+ * 목차, 연재 안내, 다음 글만 여기서 더한다. 완성된 페이지는 빌드가 끝날 때
+ * `/notes/<slug>/` 로 옮겨진다. (src/integrations/notes-shell.ts)
+ */
+import Cover from '../../../components/Cover.astro';
+import MorePosts from '../../../components/MorePosts.astro';
+import Outline from '../../../components/Outline.astro';
+import PostLabels from '../../../components/PostLabels.astro';
+import SeriesNav from '../../../components/SeriesNav.astro';
+import SiteFooter from '../../../components/SiteFooter.astro';
+import SiteHeader from '../../../components/SiteHeader.astro';
+import ThemeColor from '../../../components/ThemeColor.astro';
+import { SITE_TITLE } from '../../../consts';
+import { shelledSlugs } from '../../../integrations/notes-shell';
+import { longDate, readingTimeLabel, tagUrl } from '../../../lib/format';
+import { readNote } from '../../../lib/note-html';
+import { allPosts, morePosts, seriesOf } from '../../../lib/posts';
+import '@fontsource-variable/pretendard/dynamic-subset.css';
+import '../../../styles/tokens.css';
+import '../../../styles/site.css';
+import '../../../styles/note.css';
+
+export function getStaticPaths() {
+  return shelledSlugs.map((slug) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params;
+const note = readNote(slug)!;
+const posts = await allPosts();
+const post = posts.find((p) => p.url === `/notes/${slug}/`)!;
+const parts = seriesOf(post, posts);
+const previous = parts.find((p) => p.series!.part === post.series!.part - 1);
+
+const head = note.head
+  .replace(/\s*<meta name="theme-color"[^>]*>/g, '')
+  // 글 안의 스타일은 낮은 계층에 둔다. 사이트 스타일은 계층 밖에 있어서 선택자 세기와
+  // 상관없이 이긴다. 링크처럼 글에 양보할 기본값만 base 계층에 있다. (site.css)
+  .replace(
+    /(<style[^>]*>)([\s\S]*?)(<\/style>)/g,
+    (_, open, css, close) => `${open}@layer base, note;@layer note{${css}}${close}`,
+  );
+// 부제는 줄을 바꿔 보여 주므로 앞에 붙은 줄표를 뗀다.
+const title = note.title.replace(/(<span class="sub">)\s*—\s*/, '$1');
+---
+
+<!doctype html>
+<html lang={post.lang} data-theme="light">
+  <head>
+    <Fragment set:html={head} />
+    <ThemeColor />
+    <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href="/rss.xml" />
+  </head>
+  <body data-topic={post.topic.key}>
+    <a class="skip-link" href="#content">본문으로 건너뛰기</a>
+    <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+    <SiteHeader section="posts" bindToggle={false} />
+
+    <main id="content" class="site-main">
+      <article class="post note" data-note={slug}>
+        <header class="post-head">
+          <div class="post-title">
+            <PostLabels post={post} total={parts.length} />
+            <h1 set:html={title} />
+            <p class="post-lede" set:html={note.lede} />
+            <p class="post-meta">
+              <time datetime={post.pubDate.toISOString()}>{longDate(post.pubDate, post.lang)}</time>
+              {post.minutes && <span>읽는 시간 {readingTimeLabel(post.minutes, post.lang)}</span>}
+              {previous && <a href={previous.url}>앞 편 먼저 읽기</a>}
+            </p>
+          </div>
+          <Cover post={post} live />
+        </header>
+
+        <div class="post-grid">
+          <div class="post-summary" set:html={note.summary} />
+          <Outline items={note.outline} lang={post.lang} />
+          <div class="post-main">
+            <Fragment set:html={note.body} />
+            {
+              post.tags.length > 0 && (
+                <ul class="post-tags">
+                  {post.tags.map((tag) => (
+                    <li>
+                      <a href={tagUrl(tag)}>#{tag}</a>
+                    </li>
+                  ))}
+                </ul>
+              )
+            }
+            {parts.length > 1 && <SeriesNav post={post} parts={parts} />}
+            <Fragment set:html={note.talk} />
+          </div>
+        </div>
+      </article>
+
+      <MorePosts picks={morePosts(post, posts)} posts={posts} />
+    </main>
+
+    <SiteFooter />
+    <Fragment set:html={note.scripts} />
+  </body>
+</html>

@@ -1,49 +1,29 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { postUrl, shortDate, tagSlug } from '../../lib/format';
+import PostCard from '../../components/PostCard.astro';
+import { tagSlug } from '../../lib/format';
+import { allPosts, postsByTag } from '../../lib/posts';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft);
-  const byTag = new Map<string, typeof posts>();
-
-  for (const post of posts) {
-    for (const tag of post.data.tags) {
-      byTag.set(tag, [...(byTag.get(tag) ?? []), post]);
-    }
-  }
-
-  return [...byTag.entries()].map(([tag, tagged]) => ({
+  const posts = await allPosts();
+  return postsByTag(posts).map(([tag, tagged]) => ({
     params: { tag: tagSlug(tag) },
-    props: { tag, posts: tagged },
+    props: { tag, tagged, posts },
   }));
 }
 
-const { tag, posts } = Astro.props;
-const sorted = [...posts].sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const { tag, tagged, posts } = Astro.props;
 ---
 
-<BaseLayout title={`#${tag}`} description={`#${tag} 태그가 붙은 글 목록입니다.`}>
-  <section class="page-intro">
+<BaseLayout title={`#${tag}`} description={`#${tag} 태그가 붙은 글 목록입니다.`} section="tags">
+  <section class="intro">
     <h1>#{tag}</h1>
-    <p>{sorted.length}개의 글</p>
+    <p>{tagged.length}개의 글</p>
   </section>
 
-  <ul class="post-list">
-    {
-      sorted.map((post) => (
-        <li>
-          <a href={postUrl(post.id)}>
-            <time datetime={post.data.pubDate.toISOString()}>{shortDate(post.data.pubDate, post.data.lang)}</time>
-            <span class="post-title">{post.data.title}</span>
-            <span class="post-desc">{post.data.description}</span>
-          </a>
-        </li>
-      ))
-    }
-  </ul>
+  <div class="cards">
+    {tagged.map((post) => <PostCard post={post} posts={posts} />)}
+  </div>
 
-  <p style="margin-top: 2rem; font-size: 0.875rem;">
-    <a href="/tags/">← 모든 태그</a>
-  </p>
+  <p class="back-link"><a href="/tags/">모든 태그 보기</a></p>
 </BaseLayout>

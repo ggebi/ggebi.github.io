@@ -1,0 +1,24 @@
+---
+import type { Post } from '../lib/posts';
+import PostCard from './PostCard.astro';
+
+interface Props {
+  picks: Post[];
+  posts: Post[];
+}
+
+const { picks, posts } = Astro.props;
+---
+
+{
+  picks.length > 0 && (
+    <aside class="more" aria-labelledby="more-title">
+      <h2 id="more-title">이어서 읽을 만한 글</h2>
+      <div class="cards">
+        {picks.map((post) => (
+          <PostCard post={post} posts={posts} />
+        ))}
+      </div>
+    </aside>
+  )
+}

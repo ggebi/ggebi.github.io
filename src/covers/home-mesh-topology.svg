@@ -1,0 +1,30 @@
+<svg class="cv" viewBox="0 0 480 300">
+  <!-- 방마다 벽 포트가 있지만, 전부 단자함으로만 이어진다. -->
+  <path fill="var(--g-lilac)" d="M0 0h480v300H0z"/>
+  <g class="sh"><rect class="card" x="60" y="32" width="360" height="236" rx="26"/></g>
+  <!-- 방 -->
+  <g>
+    <rect x="74" y="46" width="146" height="92" rx="14" fill="var(--c-pink)" opacity=".2"/>
+    <rect x="260" y="46" width="146" height="92" rx="14" fill="var(--c-yellow)" opacity=".28"/>
+    <rect x="74" y="162" width="146" height="92" rx="14" fill="var(--c-teal)" opacity=".2"/>
+    <rect x="260" y="162" width="146" height="92" rx="14" fill="var(--c-blue)" opacity=".2"/>
+  </g>
+  <!-- 가구 -->
+  <g fill="var(--cv-ink)" opacity=".13"><rect x="86" y="58" width="42" height="28" rx="8"/><rect x="348" y="58" width="46" height="20" rx="8"/><rect x="86" y="216" width="50" height="26" rx="8"/><rect x="356" y="206" width="38" height="36" rx="9"/></g>
+  <!-- 전파 -->
+  <g fill="none" stroke-width="6" stroke-linecap="round">
+    <g stroke="var(--c-pink)"><path d="M148 74a25 25 0 0 1 36 0" class="a" style="--a:twinkle;--t:2s"/><path d="M137 62a41 41 0 0 1 58 0" class="a" style="--a:twinkle;--t:2s;--d:.25s"/></g>
+    <g stroke="var(--c-blue)"><path d="M296 190a25 25 0 0 1 36 0" class="a" style="--a:twinkle;--t:2s;--d:.5s"/><path d="M285 178a41 41 0 0 1 58 0" class="a" style="--a:twinkle;--t:2s;--d:.75s"/></g>
+  </g>
+  <!-- 배선 -->
+  <g fill="none" stroke="var(--c-violet)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M226 138l-60-40M254 138l60-40M226 162l-60 52M254 162l60 52"/>
+    <g class="a" style="--a:flow;--t:1.400s;--e:linear;--len:-40" stroke="#fff" stroke-width="3" stroke-dasharray="4 16" opacity=".9"><path d="M226 138l-60-40M254 138l60-40M226 162l-60 52M254 162l60 52"/></g>
+  </g>
+  <!-- 벽 포트 -->
+  <g class="sh"><rect x="150" y="84" width="32" height="28" rx="9" fill="var(--c-pink)"/><rect x="298" y="84" width="32" height="28" rx="9" fill="var(--c-yellow)"/><rect x="150" y="200" width="32" height="28" rx="9" fill="var(--c-teal)"/><rect x="298" y="200" width="32" height="28" rx="9" fill="var(--c-blue)"/></g>
+  <g fill="#fff"><path d="M160 93h12v6h-3v5h-6v-5h-3z"/><path d="M308 93h12v6h-3v5h-6v-5h-3z"/><path d="M160 209h12v6h-3v5h-6v-5h-3z"/><path d="M308 209h12v6h-3v5h-6v-5h-3z"/></g>
+  <!-- 단자함 -->
+  <g class="sh"><rect x="208" y="118" width="64" height="64" rx="18" fill="var(--c-violet)"/></g>
+  <g fill="#fff"><rect x="222" y="132" width="15" height="15" rx="4.500"/><rect x="243" y="132" width="15" height="15" rx="4.500"/><rect x="222" y="153" width="15" height="15" rx="4.500"/><rect x="243" y="153" width="15" height="15" rx="4.500"/></g>
+</svg>

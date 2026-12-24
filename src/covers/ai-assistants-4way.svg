@@ -1,0 +1,45 @@
+<svg class="cv" viewBox="0 0 480 300">
+  <!-- 비서 넷. 왼쪽은 일상, 오른쪽은 업무. 말풍선은 각자 잘하는 일. -->
+  <path fill="var(--g-lilac)" d="M0 0h480v300H0z"/>
+  <path fill="var(--g-butter)" d="M0 0h262c-34 46 12 88-14 146s18 96-16 154H0z"/>
+  <ellipse cx="240" cy="262" rx="214" ry="13" fill="#1d1a38" opacity=".12"/>
+
+  <!-- 뮤즈: 취향 -->
+  <g class="a" style="--a:bob">
+    <path class="sh" fill="var(--c-pink)" d="M84 158c9 0 13 14 22 17s22-5 28 3-4 19-4 28 12 20 4 28-19 0-28 3-13 19-22 19-13-16-22-19-21 5-28-3 4-19 4-28-11-20-4-28 19 0 28-3 13-17 22-17z"/>
+    <g class="ink"><ellipse class="a" style="--a:blink;--t:4s" cx="74" cy="203" rx="4.5" ry="6"/><ellipse class="a" style="--a:blink;--t:4s" cx="94" cy="203" rx="4.5" ry="6"/></g>
+    <path class="ln" stroke-width="4" d="M78 217q6 5 12 0"/>
+  </g>
+  <g class="sh"><path class="card" d="M62 72h44a16 16 0 0 1 16 16v28a16 16 0 0 1-16 16H92l-8 12-8-12H62a16 16 0 0 1-16-16V88a16 16 0 0 1 16-16z"/></g>
+  <path fill="var(--c-pink)" d="M84 121c-13-8-19-14-19-22a9.500 9.500 0 0 1 19-4 9.500 9.500 0 0 1 19 4c0 8-6 14-19 22z"/>
+
+  <!-- 피클: 생활 기록 -->
+  <g class="a" style="--a:bob;--d:.35s">
+    <rect class="sh" x="156" y="146" width="64" height="112" rx="32" fill="var(--c-blue)"/>
+    <g fill="var(--cv-card)" opacity=".38"><circle cx="172" cy="232" r="4"/><circle cx="198" cy="238" r="4"/><circle cx="206" cy="220" r="3.500"/><circle cx="184" cy="222" r="3"/></g>
+    <g class="ink"><ellipse class="a" style="--a:blink;--t:4.600s" cx="178" cy="184" rx="4.500" ry="6"/><ellipse class="a" style="--a:blink;--t:4.600s" cx="198" cy="184" rx="4.500" ry="6"/></g>
+    <path class="ln" stroke-width="4" d="M182 198q6 5 12 0"/>
+  </g>
+  <g class="sh"><path class="card" d="M166 56h44a16 16 0 0 1 16 16v32a16 16 0 0 1-16 16h-14l-8 12-8-12h-14a16 16 0 0 1-16-16V72a16 16 0 0 1 16-16z"/></g>
+  <g><rect x="167" y="70" width="42" height="36" rx="7" fill="var(--c-sky-soft)"/><path fill="var(--c-blue)" d="M174 70h28a7 7 0 0 1 7 7v4h-42v-4a7 7 0 0 1 7-7z"/><g fill="var(--c-blue)"><rect x="173" y="87" width="7" height="6" rx="2"/><rect x="184.500" y="87" width="7" height="6" rx="2"/><rect x="196" y="87" width="7" height="6" rx="2"/><rect x="173" y="96" width="7" height="6" rx="2"/><rect x="184.500" y="96" width="7" height="6" rx="2"/></g></g>
+
+  <!-- 닷츠: 대신 누르기 -->
+  <g class="a" style="--a:bob;--d:.7s">
+    <g class="sh" fill="var(--c-violet)"><circle cx="292" cy="212" r="43"/><circle cx="334" cy="170" r="13"/><circle cx="252" cy="172" r="9"/></g>
+    <g class="ink"><ellipse class="a" style="--a:blink;--t:3.700s" cx="282" cy="206" rx="4.500" ry="6"/><ellipse class="a" style="--a:blink;--t:3.700s" cx="302" cy="206" rx="4.500" ry="6"/></g>
+    <path class="ln" stroke-width="4" d="M286 220q6 5 12 0"/>
+  </g>
+  <g class="sh"><path class="card" d="M270 72h44a16 16 0 0 1 16 16v28a16 16 0 0 1-16 16h-14l-8 12-8-12h-14a16 16 0 0 1-16-16V88a16 16 0 0 1 16-16z"/></g>
+  <path fill="var(--c-violet)" stroke="var(--c-violet)" stroke-width="5" stroke-linejoin="round" d="M280 86l28 14-12 4-5 12z"/>
+
+  <!-- 듀엣: 문서 작업 -->
+  <g class="a" style="--a:bob;--d:1.050s">
+    <rect class="sh" x="376" y="160" width="62" height="70" rx="20" fill="var(--c-sky)" transform="rotate(8 407 195)"/>
+    <rect class="sh" x="356" y="176" width="72" height="80" rx="22" fill="var(--c-teal)"/>
+    <g class="ink"><ellipse class="a" style="--a:blink;--t:5s" cx="382" cy="210" rx="4.500" ry="6"/><ellipse class="a" style="--a:blink;--t:5s" cx="402" cy="210" rx="4.500" ry="6"/></g>
+    <path class="ln" stroke-width="4" d="M386 224q6 5 12 0"/>
+  </g>
+  <g class="sh"><path class="card" d="M374 56h44a16 16 0 0 1 16 16v44a16 16 0 0 1-16 16h-14l-8 12-8-12h-14a16 16 0 0 1-16-16V72a16 16 0 0 1 16-16z"/></g>
+  <g fill="var(--c-teal)"><rect x="374" y="71" width="44" height="7" rx="3.500"/><rect x="374" y="85" width="44" height="7" rx="3.500" opacity=".45"/><rect x="374" y="99" width="24" height="7" rx="3.500" opacity=".45"/></g>
+  <path fill="none" stroke="var(--c-teal)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M405 107l6 6 10-11"/>
+</svg>

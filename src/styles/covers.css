@@ -1,0 +1,197 @@
+/* ------------------------------------------------------------------
+   표지 그림(src/covers/*.svg)의 색과 움직임.
+
+   그림 파일은 480x300 이고 색은 아래 변수만 쓴다. 움직일 부분에는 class="a" 를 달고
+   style 로 움직임 이름(--a), 길이(--t), 시작 지연(--d)을 정한다. 멈춘 상태가
+   완성된 그림이어야 하므로 모든 움직임은 제자리에서 시작한다.
+   ------------------------------------------------------------------ */
+
+.cover {
+  /* 카드, 카드 위 글씨와 표정, 글줄 자리 */
+  --cv-card: #ffffff;
+  --cv-ink: #2d2a45;
+  --cv-line: #dddae8;
+  /* 바탕에 바로 얹는 선과 물건, 옅은 장식 */
+  --cv-on: #2d2a45;
+  --cv-wash: rgb(255 255 255 / 0.36);
+  --cv-shadow: rgb(52 44 92 / 0.16);
+
+  --c-blue: #5a8bf0;
+  --c-violet: #8c70ec;
+  --c-pink: #f0719f;
+  --c-red: #ee635b;
+  --c-orange: #f5914a;
+  --c-yellow: #f8c544;
+  --c-green: #82bd4f;
+  --c-teal: #2bb5a3;
+  --c-sky: #55bde0;
+  --c-sky-soft: #d5e7fc;
+
+  --g-mint: #d2f0e8;
+  --g-sky: #d5e7fc;
+  --g-lilac: #e3dcfb;
+  --g-rose: #fcdce6;
+  --g-peach: #fddfcf;
+  --g-butter: #fcebbd;
+  --g-night: #312e66;
+}
+
+:root[data-theme='dark'] .cover {
+  --cv-card: #f3f1fb;
+  --cv-line: #cfcbe0;
+  --cv-on: #a9a3d2;
+  --cv-wash: rgb(255 255 255 / 0.075);
+  --cv-shadow: rgb(6 6 20 / 0.4);
+
+  --g-mint: #1f4a4c;
+  --g-sky: #263f63;
+  --g-lilac: #3c3566;
+  --g-rose: #58324d;
+  --g-peach: #5a3a3d;
+  --g-butter: #544531;
+  --g-night: #1f1d45;
+}
+
+.cv .sh {
+  filter: drop-shadow(0 6px 9px var(--cv-shadow));
+}
+.cv .card {
+  fill: var(--cv-card);
+}
+.cv .ink {
+  fill: var(--cv-ink);
+}
+.cv .tx {
+  fill: var(--cv-line);
+}
+.cv .on {
+  fill: var(--cv-on);
+}
+.cv .wash {
+  fill: var(--cv-wash);
+}
+.cv .ln {
+  fill: none;
+  stroke: var(--cv-ink);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cv .ln.on {
+  fill: none;
+  stroke: var(--cv-on);
+}
+
+/* ---------- 움직임 ---------- */
+
+.cv .a {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: var(--a) var(--t, 3s) var(--e, ease-in-out) var(--d, 0s) infinite paused;
+}
+.cover.live .cv .a,
+.pcard:hover .cv .a {
+  animation-play-state: running;
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(-7px);
+  }
+}
+@keyframes blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes sway {
+  50% {
+    transform: rotate(4deg);
+  }
+}
+@keyframes twinkle {
+  50% {
+    opacity: 0.25;
+  }
+}
+@keyframes breathe {
+  50% {
+    transform: scaleY(1.06);
+  }
+}
+@keyframes zz {
+  60% {
+    transform: translate(5px, -9px);
+    opacity: 0.2;
+  }
+}
+@keyframes hop {
+  25% {
+    transform: translateY(-16px) scale(0.96, 1.04);
+  }
+  50%,
+  100% {
+    transform: none;
+  }
+}
+@keyframes pass {
+  50% {
+    transform: translateX(14px);
+  }
+}
+@keyframes tap {
+  0%,
+  55%,
+  100% {
+    transform: none;
+  }
+  70%,
+  80% {
+    transform: translate(-7px, -9px);
+  }
+}
+@keyframes press {
+  0%,
+  60%,
+  100% {
+    transform: none;
+  }
+  72%,
+  80% {
+    transform: scale(0.86);
+    fill: var(--c-teal);
+  }
+}
+/* 파장 하나(48)만큼 옮기면 이음매 없이 이어진다. */
+@keyframes wave {
+  to {
+    transform: translateX(48px);
+  }
+}
+@keyframes crawl {
+  70%,
+  100% {
+    transform: translateX(26px);
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: var(--len, -48);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cv .a {
+    animation: none;
+  }
+}

@@ -1,0 +1,28 @@
+---
+import type { Post } from '../lib/posts';
+import '../styles/covers.css';
+
+interface Props {
+  post: Post;
+  /** 움직이는 부분을 계속 재생한다. 기본은 카드에 손을 올렸을 때만 움직인다. */
+  live?: boolean;
+}
+
+const { post, live = false } = Astro.props;
+
+// 색을 테마에 맞추려고 <img> 가 아니라 본문에 직접 넣는다. 그림이 없는 글은 _default 를 쓴다.
+const covers = import.meta.glob<string>('../covers/*.svg', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
+const svg = covers[`../covers/${post.slug}.svg`] ?? covers['../covers/_default.svg'];
+---
+
+<div
+  class:list={['cover', { live }]}
+  data-topic={post.topic.key}
+  style={`view-transition-name: cover-${post.slug}`}
+  aria-hidden="true"
+  set:html={svg}
+/>

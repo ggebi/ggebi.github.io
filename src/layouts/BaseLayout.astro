@@ -9,7 +9,13 @@ import {
   SITE_TAGLINE,
   SITE_TITLE,
 } from '../consts';
-import '../styles/global.css';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import ThemeColor from '../components/ThemeColor.astro';
+import type { Topic } from '../data/topics';
+import '@fontsource-variable/pretendard/dynamic-subset.css';
+import '../styles/tokens.css';
+import '../styles/site.css';
 
 interface Props {
   title?: string;
@@ -21,6 +27,10 @@ interface Props {
   updatedDate?: Date;
   tags?: string[];
   noindex?: boolean;
+  /** 위쪽 메뉴에서 표시할 자리. */
+  section?: 'posts' | 'tags';
+  /** 페이지 전체에 쓸 주제 색. */
+  topic?: Topic['key'];
 }
 
 const {
@@ -33,6 +43,8 @@ const {
   updatedDate,
   tags = [],
   noindex = false,
+  section,
+  topic,
 } = Astro.props;
 
 const pageTitle = title ? `${title} · ${SITE_TITLE}` : `${SITE_TITLE} — ${SITE_TAGLINE}`;
@@ -83,8 +95,7 @@ const jsonLd =
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="generator" content={Astro.generator} />
     <meta name="author" content={AUTHOR} />
-    <meta name="theme-color" content="#fcfcfb" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)" />
+    <ThemeColor />
 
     <!-- Open Graph: X(summary_large_image), LinkedIn, Slack, KakaoTalk 등 미리보기 카드 -->
     <meta property="og:type" content={type} />
@@ -140,89 +151,12 @@ const jsonLd =
       set:html={`<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "bd9f28533afa40bf9f8054c59e776b78"}'></script>`}
     />
   </head>
-  <body>
+  <body data-topic={topic}>
     <a class="skip-link" href="#content">본문으로 건너뛰기</a>
-
-    <header class="site-header">
-      <div class="wrap">
-        <div class="brand">
-          <a href="/">{SITE_TITLE}</a>
-          <span class="tagline">{SITE_TAGLINE}</span>
-        </div>
-        <nav class="site-nav" aria-label="주 메뉴">
-          <a href="/" aria-current={Astro.url.pathname === '/' ? 'page' : undefined}>글</a>
-          <a href="/tags/" aria-current={Astro.url.pathname.startsWith('/tags') ? 'page' : undefined}>
-            태그
-          </a>
-          <a href="/rss.xml">RSS</a>
-          <button id="theme-toggle" class="theme-toggle" type="button" aria-label="테마 전환">
-            <svg
-              class="icon-sun"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.6"
-              stroke-linecap="round"
-              aria-hidden="true"
-            >
-              <circle cx="12" cy="12" r="4.2"></circle>
-              <path
-                d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"
-              ></path>
-            </svg>
-            <svg
-              class="icon-moon"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.6"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1Z"></path>
-            </svg>
-          </button>
-        </nav>
-      </div>
-    </header>
-
-    <main id="content">
-      <div class="wrap">
-        <slot />
-      </div>
+    <SiteHeader section={section} />
+    <main id="content" class="site-main">
+      <slot />
     </main>
-
-    <footer class="site-footer">
-      <div class="wrap">
-        <span>&copy; {new Date().getFullYear()} {SITE_TITLE}</span>
-        <a href="/rss.xml">RSS</a>
-      </div>
-    </footer>
-
-    <script is:inline>
-      (function () {
-        var root = document.documentElement;
-        var button = document.getElementById('theme-toggle');
-        if (!button) return;
-
-        function render() {
-          var dark = root.dataset.theme === 'dark';
-          button.setAttribute('aria-label', dark ? '라이트 모드로 전환' : '다크 모드로 전환');
-          button.setAttribute('title', dark ? '라이트 모드' : '다크 모드');
-        }
-
-        button.addEventListener('click', function () {
-          var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-          root.dataset.theme = next;
-          try {
-            localStorage.setItem('theme', next);
-          } catch (e) {}
-          render();
-        });
-
-        render();
-      })();
-    </script>
+    <SiteFooter />
   </body>
 </html>

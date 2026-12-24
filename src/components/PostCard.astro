@@ -1,0 +1,33 @@
+---
+import { readingTimeLabel, shortDate } from '../lib/format';
+import { seriesOf, type Post } from '../lib/posts';
+import Cover from './Cover.astro';
+import PostLabels from './PostLabels.astro';
+
+interface Props {
+  post: Post;
+  /** 연재 편수를 세는 데 쓴다. */
+  posts: Post[];
+  size?: 'lg' | 'md' | 'sm';
+}
+
+const { post, posts, size = 'sm' } = Astro.props;
+
+// 작은 카드에는 설명의 첫 문장만 쓴다. 중간에서 잘린 글보다 읽기 쉽다.
+const text =
+  size === 'lg' ? post.description : (post.description.match(/^.+?[.?!](?=\s|$)/)?.[0] ?? post.description);
+---
+
+<article class:list={['pcard', size]} data-topic={post.topic.key}>
+  <Cover post={post} live={size === 'lg'} />
+  <div class="pcard-body">
+    <PostLabels post={post} total={seriesOf(post, posts).length} />
+    <h2 class="pcard-title"><a href={post.url}>{post.title}</a></h2>
+    {size === 'lg' && post.subtitle && <p class="pcard-sub">{post.subtitle}</p>}
+    <p class="pcard-text">{text}</p>
+    <p class="pcard-meta">
+      <time datetime={post.pubDate.toISOString()}>{shortDate(post.pubDate, post.lang)}</time>
+      {post.minutes && <span>{readingTimeLabel(post.minutes, post.lang)}</span>}
+    </p>
+  </div>
+</article>

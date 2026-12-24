@@ -1,0 +1,31 @@
+<svg class="cv" viewBox="0 0 480 300">
+  <!-- 조회와 초안은 그냥 지나가고, 결제와 발신은 버튼을 눌러야 열린다. -->
+  <path fill="var(--g-peach)" d="M0 0h480v300H0z"/>
+  <path class="wash" d="M0 262h480v38H0z"/>
+  <!-- 그냥 지나가는 길 -->
+  <path class="a" style="--a:flow;--t:1.800s;--e:linear;--len:-56" d="M26 84h330" fill="none" stroke="var(--c-teal)" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 14" opacity=".55"/>
+  <g class="a" style="--a:pass;--t:3.600s">
+    <g class="sh"><rect class="card" x="74" y="42" width="66" height="80" rx="13"/></g>
+    <rect x="87" y="58" width="40" height="8" rx="4" class="tx"/><rect x="87" y="73" width="28" height="8" rx="4" class="tx"/>
+    <circle cx="112" cy="98" r="12" fill="#d2f0e8" stroke="var(--c-teal)" stroke-width="5"/><path d="M121 107l10 10" stroke="var(--c-teal)" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <g class="a" style="--a:pass;--t:3.600s;--d:.3s">
+    <g class="sh"><rect class="card" x="198" y="42" width="66" height="80" rx="13"/></g>
+    <rect x="211" y="58" width="40" height="8" rx="4" class="tx"/><rect x="211" y="73" width="40" height="8" rx="4" class="tx"/><rect x="211" y="88" width="22" height="8" rx="4" class="tx"/>
+    <path d="M236 110l3-13 21-21 10 10-21 21z" fill="var(--c-yellow)"/><path d="M236 110l3-13 10 10z" fill="var(--cv-ink)"/>
+  </g>
+  <g class="sh"><circle cx="392" cy="84" r="30" fill="var(--c-teal)"/></g><path d="M378 85l10 10 18-20" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 막아 둔 길 -->
+  <g class="sh"><rect class="card" x="62" y="166" width="104" height="74" rx="13"/></g>
+  <path d="M68 176l46 36 46-36" fill="none" stroke="var(--c-pink)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <g class="sh"><circle cx="228" cy="202" r="38" fill="var(--c-yellow)"/></g><circle cx="228" cy="202" r="26" fill="none" stroke="#fff" stroke-width="5" opacity=".75"/><path d="M216 193l6 19 6-15 6 15 6-19M214 201h28" fill="none" stroke="#fff" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 차단봉 -->
+  <g class="sh">
+    <rect x="28" y="216" width="314" height="20" rx="10" fill="#fff"/>
+    <g fill="var(--c-red)"><path d="M58 216h26l-12 20H46z"/><path d="M110 216h26l-12 20H98z"/><path d="M162 216h26l-12 20h-26z"/><path d="M214 216h26l-12 20h-26z"/><path d="M266 216h26l-12 20h-26z"/></g>
+  </g>
+  <g class="sh"><path class="on" d="M340 178a16 16 0 0 1 16-16h50a16 16 0 0 1 16 16v96h-82z"/></g>
+  <circle cx="381" cy="204" r="25" fill="#fff" opacity=".16"/><circle class="a" style="--a:press;--t:2.400s" cx="381" cy="204" r="18" fill="var(--c-red)"/>
+  <!-- 누르는 손 -->
+  <g class="a" style="--a:tap;--t:2.400s"><path class="sh" fill="#fff" stroke="var(--cv-ink)" stroke-width="4.500" stroke-linejoin="round" d="M388 214c-5-6 3-13 9-8l17 16 2-3c-4-9 7-13 11-6 3-7 13-4 12 3 6-4 12 1 11 8l-3 24c-2 12-12 19-24 17-9-1-14-6-19-14z"/></g>
+</svg>

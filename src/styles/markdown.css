@@ -1,0 +1,130 @@
+/* ------------------------------------------------------------------
+   마크다운 글에만 쓰는 스타일: 코드, 표, 인용, 이미지.
+   글자 크기와 제목, 목록은 site.css 의 본문 글 규칙을 따른다.
+   ------------------------------------------------------------------ */
+
+.md h4 {
+  margin: 2rem 0 0.5rem;
+  font-size: 1.125rem;
+}
+.md li > ul,
+.md li > ol {
+  margin: 0.5rem 0;
+}
+
+.md blockquote {
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+  padding: 1.125rem 1.5rem;
+  border-radius: 18px;
+  background: var(--tone-soft);
+}
+.md blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.md hr {
+  width: 4rem;
+  height: 4px;
+  margin-top: 3.5rem;
+  margin-bottom: 3.5rem;
+  border: 0;
+  border-radius: 4px;
+  background: var(--border-strong);
+}
+
+.md figure,
+.md > img,
+.md > p:has(> img:only-child) {
+  max-width: var(--wide-w);
+  margin-top: 2.5rem;
+  margin-bottom: 2.5rem;
+}
+.md img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+}
+.md figcaption {
+  margin-top: 0.75rem;
+  color: var(--text-muted);
+  font-size: 1rem;
+  text-align: center;
+}
+
+.md table {
+  width: 100%;
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+  border-spacing: 0;
+  border-radius: 20px;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+.md th,
+.md td {
+  padding: 0.75rem 1.25rem;
+  text-align: left;
+  vertical-align: top;
+}
+.md thead th {
+  color: var(--tone);
+  font-weight: 700;
+}
+.md tbody tr:nth-child(odd) :is(th, td) {
+  background: var(--bg-sunken);
+}
+.md tbody tr:last-child > :first-child {
+  border-bottom-left-radius: 20px;
+}
+.md tbody tr:last-child > :last-child {
+  border-bottom-right-radius: 20px;
+}
+
+.md :not(pre) > code {
+  padding: 0.12em 0.4em;
+  border-radius: 7px;
+  background: var(--tone-soft);
+  font-family: var(--font-code);
+  font-size: 0.86em;
+}
+.md pre {
+  max-width: calc(var(--text-w) + 3.5rem);
+  margin-top: 1.75rem;
+  margin-bottom: 1.75rem;
+  padding: 1.375rem 1.75rem;
+  overflow-x: auto;
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  font-size: 0.875rem;
+  line-height: 1.8;
+}
+.md pre code {
+  font-family: var(--font-code);
+}
+
+/* Shiki 는 라이트 테마 색을 인라인 style 로 굽고, 다크 테마 색은 --shiki-dark
+   변수로 넘긴다. 바탕은 카드와 맞추려고 두 테마 모두 여기서 정한다. (인라인 값을
+   이기려면 !important 가 필요하다) */
+.md .astro-code {
+  background-color: var(--bg-elevated) !important;
+}
+:root[data-theme='dark'] .md .astro-code span {
+  color: var(--shiki-dark) !important;
+  font-style: var(--shiki-dark-font-style);
+  font-weight: var(--shiki-dark-font-weight);
+  text-decoration: var(--shiki-dark-text-decoration);
+}
+
+@media (max-width: 40rem) {
+  .md pre {
+    padding: 1.125rem 1.25rem;
+  }
+  .md th,
+  .md td {
+    padding-inline: 0.875rem;
+  }
+}

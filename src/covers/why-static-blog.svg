@@ -1,0 +1,21 @@
+<svg class="cv" viewBox="0 0 480 300">
+  <!-- 마크다운 파일 하나가 페이지 하나가 된다. -->
+  <path fill="var(--g-butter)" d="M0 0h480v300H0z"/>
+  <circle cx="352" cy="150" r="136" class="wash"/>
+  <!-- 파일 -->
+  <g class="a" style="--a:bob;--t:3.600s"><g transform="rotate(-5 116 152)">
+    <g class="sh"><path class="card" d="M68 62h70l36 36v126a16 16 0 0 1-16 16H68a16 16 0 0 1-16-16V78a16 16 0 0 1 16-16z"/></g>
+    <path d="M138 62l36 36h-24a12 12 0 0 1-12-12z" fill="var(--c-orange)" opacity=".5"/>
+    <path d="M84 92l-5 32M99 92l-5 32M74 102h30M72 115h30" fill="none" stroke="var(--c-orange)" stroke-width="6" stroke-linecap="round"/>
+    <rect x="72" y="144" width="82" height="9" rx="4.500" class="tx"/><rect x="72" y="163" width="82" height="9" rx="4.500" class="tx"/><rect x="72" y="182" width="50" height="9" rx="4.500" class="tx"/><rect x="72" y="205" width="66" height="13" rx="6.500" fill="var(--c-yellow)" opacity=".7"/>
+  </g></g>
+  <!-- 빌드 -->
+  <path class="a" style="--a:flow;--t:1.600s;--e:linear;--len:-52" d="M192 150h36" fill="none" stroke="var(--cv-on)" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 12"/><path class="ln on" stroke-width="6" d="M226 137l13 13-13 13"/>
+  <!-- 페이지 -->
+  <g class="a" style="--a:bob;--t:3.600s;--d:.5s">
+    <g class="sh"><rect class="card" x="256" y="58" width="190" height="186" rx="20"/></g>
+    <path d="M276 58h150a20 20 0 0 1 20 20v10H256V78a20 20 0 0 1 20-20z" fill="var(--c-teal)"/><g fill="#fff" opacity=".9"><circle cx="274" cy="73" r="4"/><circle cx="288" cy="73" r="4"/><circle cx="302" cy="73" r="4"/></g>
+    <rect x="272" y="102" width="158" height="66" rx="12" fill="var(--c-sky-soft)"/><circle cx="404" cy="122" r="10" fill="var(--c-yellow)"/><path d="M272 158l34-32 26 24 20-16 38 34H284a12 12 0 0 1-12-10z" fill="var(--c-teal)" opacity=".75"/>
+    <rect x="272" y="182" width="96" height="11" rx="5.500" class="ink" opacity=".75"/><rect x="272" y="203" width="158" height="8" rx="4" class="tx"/><rect x="272" y="219" width="112" height="8" rx="4" class="tx"/>
+  </g>
+</svg>

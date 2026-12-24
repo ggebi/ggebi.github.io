@@ -1,0 +1,22 @@
+---
+import type { Post } from '../lib/posts';
+
+interface Props {
+  post: Post;
+  /** 같은 연재의 전체 편수. */
+  total?: number;
+}
+
+const { post, total } = Astro.props;
+---
+
+<p class="labels">
+  <span class="label tone">{post.topic.label}</span>
+  {
+    post.series && (
+      <span class="label">
+        {post.series.name} <b>{post.series.part}/{total ?? post.series.part}</b>
+      </span>
+    )
+  }
+</p>

@@ -1,0 +1,37 @@
+<svg class="cv" viewBox="0 0 480 300">
+  <!-- 위로 흘러가는 대화와, 옆에 고정해 둔 보드. -->
+  <path fill="var(--g-sky)" d="M0 0h480v300H0z"/>
+  <circle cx="392" cy="64" r="118" class="wash"/>
+  <!-- 대화 -->
+  <g>
+    <g class="a" style="--a:bob;--t:4s">
+      <rect x="42" y="14" width="112" height="30" rx="15" class="wash"/>
+      <rect x="92" y="56" width="104" height="32" rx="16" fill="var(--c-blue)" opacity=".32"/>
+      <rect x="38" y="102" width="128" height="34" rx="17" class="card" opacity=".62"/>
+      <rect x="56" y="115" width="76" height="8" rx="4" class="tx" opacity=".8"/>
+    </g>
+    <g class="a" style="--a:bob;--t:4s;--d:.3s">
+      <g class="sh"><path fill="var(--c-yellow)" d="M84 150h104a18 18 0 0 1 18 18v14a18 18 0 0 1-18 18H84a18 18 0 0 1-18-18v-14a18 18 0 0 1 18-18z"/></g>
+      <rect x="86" y="163" width="82" height="8" rx="4" class="ink" opacity=".72"/><rect x="86" y="179" width="52" height="8" rx="4" class="ink" opacity=".4"/>
+    </g>
+    <g class="a" style="--a:bob;--t:4s;--d:.6s">
+      <g class="sh"><path class="card" d="M52 214h112a19 19 0 0 1 19 19v16a19 19 0 0 1-19 19H58l-20 14V233a19 19 0 0 1 14-19z"/></g>
+      <rect x="58" y="229" width="98" height="8" rx="4" class="tx"/><rect x="58" y="245" width="66" height="8" rx="4" class="tx"/>
+    </g>
+  </g>
+  <!-- 정한 것만 보드로 -->
+  <path class="a" style="--a:flow;--t:1.600s;--e:linear;--len:-52" d="M212 176c20 0 22-18 44-19" fill="none" stroke="var(--cv-on)" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 12"/>
+  <path class="ln on" d="M252 146l11 10.500-10 11"/>
+  <!-- 보드 -->
+  <g transform="rotate(3 362 158)">
+    <rect class="card sh" x="284" y="52" width="160" height="208" rx="24"/>
+    <rect x="306" y="84" width="72" height="11" rx="5.500" class="ink" opacity=".8"/>
+    <g>
+      <rect x="306" y="114" width="30" height="30" rx="9" fill="var(--c-teal)"/><path d="M313 129l6 6 11-12" fill="none" stroke="var(--cv-card)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="348" y="124" width="72" height="10" rx="5" class="tx"/>
+      <rect x="306" y="158" width="30" height="30" rx="9" fill="var(--c-teal)"/><path d="M313 173l6 6 11-12" fill="none" stroke="var(--cv-card)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="348" y="168" width="54" height="10" rx="5" class="tx"/>
+      <rect x="308.500" y="204.500" width="25" height="25" rx="7" fill="none" stroke="var(--c-yellow)" stroke-width="5"/><rect x="348" y="212" width="66" height="10" rx="5" fill="var(--c-yellow)"/>
+    </g>
+    <!-- 핀 -->
+    <g class="a" style="--a:sway;--t:2.400s"><ellipse cx="366" cy="66" rx="9" ry="4" class="ink" opacity=".16"/><circle cx="364" cy="50" r="15" fill="var(--c-red)" class="sh"/><circle cx="359" cy="45" r="4.500" fill="#fff" opacity=".6"/></g>
+  </g>
+</svg>

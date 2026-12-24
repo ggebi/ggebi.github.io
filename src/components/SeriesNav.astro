@@ -1,0 +1,37 @@
+---
+import type { Post } from '../lib/posts';
+
+interface Props {
+  post: Post;
+  /** 같은 연재의 글. 1편부터. */
+  parts: Post[];
+}
+
+const { post, parts } = Astro.props;
+const next = parts.find((p) => p.series!.part === post.series!.part + 1);
+---
+
+<nav class="series-nav" aria-labelledby="series-title">
+  <h2 id="series-title">{post.series!.name}</h2>
+  <ol>
+    {
+      parts.map((p) => (
+        <li>
+          {p.url === post.url ? (
+            <span class="series-item" aria-current="page">
+              <b>{p.series!.part}</b>
+              <span>{p.title}</span>
+              <small>지금 읽은 글</small>
+            </span>
+          ) : (
+            <a class="series-item" href={p.url}>
+              <b>{p.series!.part}</b>
+              <span>{p.title}</span>
+              {p === next && <small>다음 편</small>}
+            </a>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+</nav>

@@ -1,74 +1,98 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Cover from '../components/Cover.astro';
 import Giscus from '../components/Giscus.astro';
-import { longDate, readingTime, readingTimeLabel, shortDate, tagUrl } from '../lib/format';
+import MorePosts from '../components/MorePosts.astro';
+import Outline from '../components/Outline.astro';
+import PostLabels from '../components/PostLabels.astro';
+import { longDate, postUrl, readingTimeLabel, shortDate, tagUrl } from '../lib/format';
+import { allPosts, morePosts } from '../lib/posts';
+import '../styles/markdown.css';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft);
-  return posts.map((post) => ({
-    params: { slug: post.id },
-    props: { post },
+  const entries = await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft);
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
   }));
 }
 
-const { post } = Astro.props;
-const { Content } = await render(post);
-const minutes = readingTime(post.body);
+const { entry } = Astro.props;
+const { data } = entry;
+const { Content, headings } = await render(entry);
+
+const posts = await allPosts();
+const post = posts.find((p) => p.url === postUrl(entry.id))!;
+const outline = headings
+  .filter((h) => h.depth === 2)
+  .map((h) => ({ id: h.slug, text: h.text }));
 ---
 
 <BaseLayout
-  title={post.data.title}
-  description={post.data.description}
-  ogImage={post.data.ogImage}
+  title={data.title}
+  description={data.description}
+  ogImage={data.ogImage}
   type="article"
-  lang={post.data.lang}
-  pubDate={post.data.pubDate}
-  updatedDate={post.data.updatedDate}
-  tags={post.data.tags}
-  noindex={post.data.draft}
+  lang={data.lang}
+  pubDate={data.pubDate}
+  updatedDate={data.updatedDate}
+  tags={data.tags}
+  noindex={data.draft}
+  section="posts"
+  topic={post.topic.key}
 >
-  <article>
-    <header class="post-header">
-      <h1>{post.data.title}</h1>
-      <div class="post-meta">
-        <time datetime={post.data.pubDate.toISOString()}>{longDate(post.data.pubDate, post.data.lang)}</time>
-        {
-          post.data.updatedDate && (
-            <span class="dot">{post.data.lang === 'en' ? 'Updated' : '수정'} {shortDate(post.data.updatedDate, post.data.lang)}</span>
-          )
-        }
-        <span class="dot">{readingTimeLabel(minutes, post.data.lang)}</span>
-        {
-          post.data.draft && (
-            <span class="draft-badge" title="아직 발행하지 않은 초안">
-              DRAFT
-            </span>
-          )
-        }
+  <article class="post">
+    <header class="post-head">
+      <div class="post-title">
+        <PostLabels post={post} />
+        <h1>{data.title}</h1>
+        <p class="post-lede">{data.description}</p>
+        <p class="post-meta">
+          <time datetime={data.pubDate.toISOString()}>{longDate(data.pubDate, data.lang)}</time>
+          {
+            data.updatedDate && (
+              <span>
+                {data.lang === 'en' ? 'Updated' : '수정'} {shortDate(data.updatedDate, data.lang)}
+              </span>
+            )
+          }
+          <span>
+            {data.lang === 'ko' && '읽는 시간 '}{readingTimeLabel(post.minutes!, data.lang)}
+          </span>
+          {
+            data.draft && (
+              <span class="draft-badge" title="아직 발행하지 않은 초안">
+                DRAFT
+              </span>
+            )
+          }
+        </p>
       </div>
-      {
-        post.data.tags.length > 0 && (
-          <ul class="post-tags">
-            {post.data.tags.map((tag) => (
-              <li>
-                <a href={tagUrl(tag)}>#{tag}</a>
-              </li>
-            ))}
-          </ul>
-        )
-      }
+      <Cover post={post} live />
     </header>
 
-    <div class="prose">
-      <Content />
+    <div class="post-grid">
+      <Outline items={outline} lang={data.lang} />
+      <div class="post-main">
+        <div class="prose md">
+          <Content />
+        </div>
+        {
+          data.tags.length > 0 && (
+            <ul class="post-tags">
+              {data.tags.map((tag) => (
+                <li>
+                  <a href={tagUrl(tag)}>#{tag}</a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+        <Giscus />
+      </div>
     </div>
-
-    <footer class="post-footer">
-      <a href="/">{post.data.lang === 'en' ? '← All posts' : '← 글 목록'}</a>
-      {post.data.tags.length > 0 && <a href={tagUrl(post.data.tags[0])}>#{post.data.tags[0]} {post.data.lang === 'en' ? 'more' : '더 보기'}</a>}
-    </footer>
   </article>
 
-  <Giscus />
+  <MorePosts picks={morePosts(post, posts)} posts={posts} />
 </BaseLayout>
