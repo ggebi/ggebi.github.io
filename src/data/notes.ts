@@ -121,4 +121,15 @@ export const notes: StandaloneNote[] = [
     minutes: 9,
     lang: 'ko',
   },
+  {
+    url: '/notes/blog-redesign/',
+    title:
+      '블로그가 너무 심플해서 바꿨는데, 진짜 문제는 8.7px짜리 글자였다 — 글은 한 줄도 안 고치고, 보이는 방식만 바꾼 이야기',
+    description:
+      '블로그를 새로 꾸미다가 그림 속 글자 838개를 재 봤더니, 68%가 화면에서 10px도 안 됐습니다. 코드에 적은 10px이 왜 8.7px로 보였는지, 글은 그대로 두고 어떻게 고쳤는지 직접 밀어 보는 그림으로 정리했어요.',
+    pubDate: new Date('2026-12-24'),
+    tags: ['astro', 'design', 'svg'],
+    minutes: 4,
+    lang: 'ko',
+  },
 ];

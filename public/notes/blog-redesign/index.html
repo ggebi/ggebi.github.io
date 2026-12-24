@@ -1,0 +1,1220 @@
+<!doctype html>
+<!--
+  메뉴, 표지, 목차, 꼬리는 빌드할 때 src/pages/notes/[slug]/shell.astro 가 입힌다.
+  기본 글자와 상자 모양도 사이트 스타일에서 오므로, 여기에는 이 글에만 있는 그림과 위젯만 둔다.
+-->
+<html lang="ko" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>블로그가 너무 심플해서 바꿨는데, 진짜 문제는 8.7px짜리 글자였다 · ggebi</title>
+    <meta
+      name="description"
+      content="블로그를 새로 꾸미다가 그림 속 글자 838개를 재 봤더니, 68%가 화면에서 10px도 안 됐습니다. 코드에 적은 10px이 왜 8.7px로 보였는지, 글은 그대로 두고 어떻게 고쳤는지 직접 밀어 보는 그림으로 정리했어요."
+    />
+    <link rel="canonical" href="https://ggebi.github.io/notes/blog-redesign/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="author" content="ggebi" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="ggebi" />
+    <meta property="og:title" content="블로그가 너무 심플해서 바꿨는데, 진짜 문제는 8.7px짜리 글자였다" />
+    <meta
+      property="og:description"
+      content="예뻐지는 게 목표였는데 더 급한 건 글자 크기였어요. 코드에는 10px, 화면에서는 8.7px."
+    />
+    <meta property="og:url" content="https://ggebi.github.io/notes/blog-redesign/" />
+    <meta property="og:image" content="https://ggebi.github.io/og-default.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="article:published_time" content="2026-12-24" />
+
+    <!-- X / Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="블로그가 너무 심플해서 바꿨는데, 진짜 문제는 8.7px짜리 글자였다" />
+    <meta
+      name="twitter:description"
+      content="예뻐지는 게 목표였는데 더 급한 건 글자 크기였어요. 코드에는 10px, 화면에서는 8.7px."
+    />
+    <meta name="twitter:image" content="https://ggebi.github.io/og-default.png" />
+
+    <script>
+      // 첫 페인트 전에 테마를 정한다. (사이트의 다른 페이지와 같은 키를 쓴다)
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme = stored || (prefersDark ? 'dark' : 'light');
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+
+    <!-- Cloudflare Web Analytics -->
+    <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bd9f28533afa40bf9f8054c59e776b78"}'></script>
+    <!-- End Cloudflare Web Analytics -->
+
+    <style>
+      .prose > h2 {
+        display: flex;
+        align-items: baseline;
+        gap: 0.7rem;
+      }
+
+      pre {
+        overflow-x: auto;
+        tab-size: 2;
+      }
+      pre .c {
+        color: var(--text-faint);
+      }
+
+      /* ---------- 접어 둔 개발 이야기 ---------- */
+      .dev-note {
+        margin: 0 0 0.875rem;
+        border-radius: 20px;
+        background: var(--bg-elevated);
+        box-shadow: var(--shadow);
+      }
+      .dev-note summary {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1rem 1.5rem;
+        border-radius: 20px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .dev-note summary::-webkit-details-marker {
+        display: none;
+      }
+      .dev-note summary::after {
+        content: '';
+        flex: none;
+        width: 0.55rem;
+        height: 0.55rem;
+        margin: 0.6rem 0.2rem 0 0;
+        border: solid var(--text-faint);
+        border-width: 0 2.5px 2.5px 0;
+        rotate: 45deg;
+      }
+      .dev-note[open] summary::after {
+        margin-top: 0.95rem;
+        rotate: 225deg;
+      }
+      .dev-note > :not(summary) {
+        margin: 0 1.5rem 1.375rem;
+      }
+      .dev-note[open] {
+        padding-bottom: 1.375rem;
+      }
+      .dev-note > :last-child {
+        margin-bottom: 0;
+      }
+      .dev-note pre {
+        padding: 1.125rem 1.25rem;
+        border-radius: 14px;
+        background: var(--bg-sunken);
+        font-size: 0.875rem;
+        line-height: 1.8;
+      }
+
+      /* ---------- 밀어서 보는 전후 비교 ---------- */
+      .ba {
+        --x: 50%;
+        position: relative;
+        overflow: hidden;
+        border-radius: 28px;
+        background: var(--bg-elevated);
+        box-shadow: var(--shadow);
+        cursor: ew-resize;
+        touch-action: pan-y;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      .ba img {
+        display: block;
+        width: 100%;
+        height: auto;
+        pointer-events: none;
+      }
+      .ba-old {
+        position: absolute;
+        inset: 0;
+        clip-path: inset(0 calc(100% - var(--x)) 0 0);
+      }
+      .ba-tag {
+        position: absolute;
+        right: 1rem;
+        bottom: 1rem;
+        padding: 0.3rem 0.95rem;
+        border-radius: 999px;
+        background: #875900;
+        color: #fff;
+        font-size: 1rem;
+        font-weight: 700;
+        line-height: 1.6;
+      }
+      .ba-old .ba-tag {
+        right: auto;
+        left: 1rem;
+        background: #504e5f;
+      }
+      .ba-line {
+        position: absolute;
+        inset-block: 0;
+        left: var(--x);
+        width: 4px;
+        margin-left: -2px;
+        background: #875900;
+        pointer-events: none;
+      }
+      .ba-line::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 3.25rem;
+        height: 3.25rem;
+        translate: -50% -50%;
+        border-radius: 50%;
+        background: #875900
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E")
+          center / 1.75rem no-repeat;
+        box-shadow: 0 6px 18px rgb(34 33 43 / 0.32);
+      }
+      .ba input {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        opacity: 0;
+        pointer-events: none;
+      }
+      .ba:has(input:focus-visible) {
+        outline: 3px solid var(--tone);
+        outline-offset: 3px;
+      }
+
+      /* ---------- 그림: 아홉 편 중 몇 편이 바뀌나 ---------- */
+      .nine {
+        --ai: #2bb5a3;
+        --network: #8c70ec;
+        --backend: #f0719f;
+        --blog: #f5b52e;
+        --line: #bebbcb;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.25rem;
+      }
+      :root[data-theme='dark'] .nine {
+        --line: #7d80a6;
+      }
+      .nine > div {
+        padding: 1.375rem 1.25rem 1.625rem;
+        border-radius: 20px;
+        background: var(--bg-sunken);
+        text-align: center;
+      }
+      .nine p {
+        margin: 0;
+        color: var(--text-muted);
+        font-size: 1.0625rem;
+        line-height: 1.5;
+      }
+      .nine p b {
+        display: block;
+        color: var(--text);
+        font-size: 1.625rem;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+      }
+      .pages {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 5rem));
+        justify-content: center;
+        gap: 0.875rem;
+        margin-top: 1.125rem;
+      }
+      .pages span {
+        display: grid;
+      }
+      .pages svg {
+        grid-area: 1 / 1;
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .nine.wait .new {
+        clip-path: inset(0 0 100% 0);
+      }
+      .nine.play .new {
+        animation: wear 0.55s cubic-bezier(0.3, 0.7, 0.3, 1) calc(var(--i) * 0.13s + 0.25s) backwards;
+      }
+      @keyframes wear {
+        from {
+          clip-path: inset(0 0 100% 0);
+        }
+      }
+
+      /* ---------- 위젯 공통 ---------- */
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+      .chip {
+        padding: 0.5rem 1.125rem;
+        border: 2px solid transparent;
+        border-radius: 999px;
+        color: var(--text-muted);
+        font: inherit;
+        font-size: 1rem;
+        font-weight: 600;
+        line-height: 1.5;
+        cursor: pointer;
+      }
+
+      /* ---------- 위젯: 글자 838개 ----------
+         크기를 색과 점 크기로 함께 나타내서, 색을 구분하기 어려워도 읽힌다. */
+      .dots {
+        --lo: #c9403b;
+        --mid: #cf8f12;
+        --hi: #008a7c;
+      }
+      :root[data-theme='dark'] .dots {
+        --lo: #d9504a;
+        --mid: #c4932b;
+        --hi: #23a797;
+      }
+      .dots-pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2.25rem;
+        margin-top: 1.5rem;
+      }
+      .dots-pair p {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.75rem;
+        margin: 0 0 0.75rem;
+        color: var(--text-muted);
+        font-size: 1rem;
+      }
+      .dots-pair p b {
+        color: var(--text);
+        font-size: 1.1875rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .dots-pair strong {
+        margin-left: 0.2rem;
+        color: var(--text);
+        font-size: 1.1875rem;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+      }
+      .dots-pair svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .dots path {
+        fill: none;
+        stroke: var(--c);
+        stroke-width: var(--d);
+        stroke-linecap: round;
+        stroke-dasharray: 0.01 9.99;
+      }
+      .lo {
+        --c: var(--lo);
+        --d: 4.6px;
+      }
+      .mid {
+        --c: var(--mid);
+        --d: 6.6px;
+      }
+      .hi {
+        --c: var(--hi);
+        --d: 8.8px;
+      }
+      .dots table {
+        width: 100%;
+        margin-top: 1.5rem;
+        border-collapse: collapse;
+        font-size: 1.0625rem;
+        line-height: 1.5;
+        font-variant-numeric: tabular-nums;
+      }
+      .dots caption {
+        padding-bottom: 0.375rem;
+        color: var(--text-muted);
+        font-size: 0.9375rem;
+        text-align: left;
+      }
+      .dots :is(th, td) {
+        width: 30%;
+        padding: 0.625rem 0;
+        border-top: 1px solid var(--border);
+        font-weight: 600;
+        text-align: right;
+      }
+      .dots thead th {
+        border-top: 0;
+        color: var(--text-muted);
+      }
+      .dots th:first-child {
+        width: 40%;
+        text-align: left;
+      }
+      .dots td small {
+        margin-left: 0.25rem;
+        color: var(--text-muted);
+        font-size: 0.9375rem;
+        font-weight: 500;
+      }
+      .dots i {
+        display: inline-grid;
+        place-items: center;
+        width: 1rem;
+        margin-right: 0.625rem;
+        vertical-align: middle;
+      }
+      .dots i::before {
+        content: '';
+        width: calc(var(--d) * 1.6);
+        height: calc(var(--d) * 1.6);
+        border-radius: 50%;
+        background: var(--c);
+      }
+
+      /* ---------- 위젯: 폭이 줄면 글자도 준다 ---------- */
+      .shrink-stage {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        height: 15.5rem;
+        border-radius: 18px;
+        background: var(--bg-sunken);
+      }
+      .shrink-stage svg {
+        flex: none;
+        width: 627px;
+        height: auto;
+        font-family: var(--font-sans);
+        text-anchor: middle;
+      }
+      .shrink-stage .name {
+        fill: #2d2a45;
+        font-size: 15px;
+        font-weight: 700;
+      }
+      .shrink-stage .small {
+        fill: var(--text);
+        font-size: var(--fs, 10px);
+      }
+      .shrink-stage .in {
+        fill: #2d2a45;
+      }
+      .shrink-stage .wave {
+        fill: none;
+        stroke: #5a8bf0;
+        stroke-width: 5;
+        stroke-linecap: round;
+        stroke-dasharray: 0.01 13;
+        animation: go 1.4s linear infinite;
+      }
+      @keyframes go {
+        to {
+          stroke-dashoffset: -26.02;
+        }
+      }
+      .shrink-out {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.25rem 1rem;
+        margin: 1.25rem 0 0.75rem;
+        color: var(--text-muted);
+        font-size: 1.0625rem;
+        font-variant-numeric: tabular-nums;
+      }
+      .shrink-out b {
+        color: var(--text);
+        font-size: 2.5rem;
+        font-weight: 800;
+        line-height: 1.3;
+        letter-spacing: -0.04em;
+      }
+      .shrink-out em {
+        margin-left: auto;
+        padding: 0.3rem 1rem;
+        border-radius: 999px;
+        background: var(--bad-soft);
+        color: var(--bad);
+        font-size: 1rem;
+        font-style: normal;
+        font-weight: 700;
+      }
+      .shrink-out em[data-grade='warn'] {
+        background: var(--warn-soft);
+        color: var(--warn);
+      }
+      .shrink-out em[data-grade='ok'] {
+        background: var(--ok-soft);
+        color: var(--ok);
+      }
+      .shrink-ctrl {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.5rem 2rem;
+        margin: 0 0 1rem;
+      }
+      .shrink-ctrl label {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        color: var(--text-muted);
+        font-size: 1rem;
+      }
+      .shrink-ctrl output {
+        color: var(--text);
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+      .shrink-ctrl input {
+        flex-basis: 100%;
+        height: 2.5rem;
+        margin: 0;
+        appearance: none;
+        -webkit-appearance: none;
+        background: none;
+        cursor: pointer;
+      }
+      .shrink-ctrl input::-webkit-slider-runnable-track {
+        height: 8px;
+        border-radius: 8px;
+        background: linear-gradient(var(--tone), var(--tone)) 0 / var(--p, 50%) 100% no-repeat var(--border-strong);
+      }
+      .shrink-ctrl input::-moz-range-track {
+        height: 8px;
+        border-radius: 8px;
+        background: var(--border-strong);
+      }
+      .shrink-ctrl input::-moz-range-progress {
+        height: 8px;
+        border-radius: 8px;
+        background: var(--tone);
+      }
+      .shrink-ctrl input::-webkit-slider-thumb {
+        width: 1.75rem;
+        height: 1.75rem;
+        margin-top: calc(4px - 0.875rem);
+        border: 5px solid var(--bg-elevated);
+        border-radius: 50%;
+        appearance: none;
+        -webkit-appearance: none;
+        background: var(--tone);
+        box-shadow: 0 2px 8px rgb(34 33 43 / 0.3);
+      }
+      .shrink-ctrl input::-moz-range-thumb {
+        box-sizing: border-box;
+        width: 1.75rem;
+        height: 1.75rem;
+        border: 5px solid var(--bg-elevated);
+        border-radius: 50%;
+        background: var(--tone);
+        box-shadow: 0 2px 8px rgb(34 33 43 / 0.3);
+      }
+
+      @media (max-width: 40rem) {
+        .ba {
+          border-radius: 22px;
+        }
+        .nine {
+          gap: 0.625rem;
+        }
+        .nine > div {
+          padding: 1.125rem 0.625rem 1.25rem;
+          border-radius: 16px;
+        }
+        .nine p {
+          font-size: 0.9375rem;
+        }
+        .nine p b {
+          font-size: 1.3125rem;
+        }
+        .pages {
+          gap: 0.5rem;
+        }
+        .dots-pair,
+        .shrink-ctrl {
+          grid-template-columns: 1fr;
+        }
+        .dots-pair {
+          gap: 1.5rem;
+        }
+        .dots table {
+          font-size: 1rem;
+        }
+        .dots td small {
+          display: block;
+          margin: 0;
+        }
+        .shrink-stage {
+          height: 13rem;
+        }
+        .shrink-out b {
+          font-size: 2.25rem;
+        }
+        .shrink-out span {
+          order: 1;
+          flex-basis: 100%;
+        }
+        .chip {
+          padding-inline: 0.9375rem;
+        }
+      }
+      @media print {
+        .nine .new {
+          clip-path: none !important;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .nine.play .new,
+        .shrink-stage .wave {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main id="content">
+      <article class="page">
+        <header>
+          <h1>
+            블로그가 너무 심플해서 바꿨는데, 진짜 문제는 8.7px짜리 글자였다
+            <span class="sub">글은 한 줄도 안 고치고, 보이는 방식만 바꾼 이야기</span>
+          </h1>
+          <p class="lede">
+            글이 아홉 편 쌓였는데 첫 화면은 제목과 설명만 줄줄이 적힌 목록이었어요. 너무 심플하다 싶어서 클로드
+            코드(Claude Code)로 새로 꾸몄습니다. 예뻐지는 게 목표였는데, 재 보니 더 급한 문제가 따로
+            있었어요. <strong>그림 속 글자가 화면에서 8.7px로 보이고 있었거든요.</strong>
+          </p>
+        </header>
+
+        <div class="tldr">
+          <h2>세 줄 요약</h2>
+          <ul>
+            <li>그림 속 글자 838개 중 <strong>68%가 화면에서 10px도 안 됐어요.</strong></li>
+            <li>그림이 칸에 맞춰 줄어들면 <strong>안에 있는 글자도 같이 줄어들기</strong> 때문이에요.</li>
+            <li>
+              글은 그대로 두고 틀만 새로 입혔더니, PC에서 제일 작은 글자가 <strong>7.8px에서 12.5px</strong>이 됐습니다.
+            </li>
+          </ul>
+        </div>
+
+        <div class="prose">
+          <p>먼저 보여드릴게요. 가운데 손잡이를 좌우로 밀어 보세요.</p>
+
+          <figure class="fig">
+            <div class="ba" style="--x: 40%">
+              <picture>
+                <source media="(max-width: 40rem)" srcset="/notes/blog-redesign/home-after-m.webp" width="780" height="1240" />
+                <img src="/notes/blog-redesign/home-after.webp" width="1800" height="1301" alt="지금 첫 화면. 주제마다 색이 다르고, 글마다 표지 그림이 있는 카드로 보인다." />
+              </picture>
+              <span class="ba-tag">지금</span>
+              <div class="ba-old">
+                <picture>
+                  <source media="(max-width: 40rem)" srcset="/notes/blog-redesign/home-before-m.webp" width="780" height="1240" />
+                  <img src="/notes/blog-redesign/home-before.webp" width="1800" height="1301" alt="예전 첫 화면. 흰 바탕에 날짜, 제목, 설명이 한 줄로 길게 이어진다." />
+                </picture>
+                <span class="ba-tag">예전</span>
+              </div>
+              <span class="ba-line"></span>
+              <input type="range" min="0" max="100" value="40" aria-label="예전 첫 화면이 보이는 폭(%)" />
+            </div>
+            <figcaption>같은 글, 같은 주소예요. 바뀐 건 보이는 방식뿐입니다.</figcaption>
+          </figure>
+
+          <p>겉모습은 이렇게 바뀌었어요. 그런데 더 급했던 건 글 속에 있는 그림이었습니다.</p>
+
+          <h2 id="s1"><span class="num">01</span>진짜 문제는 글자 크기였어요</h2>
+          <p>
+            이 블로그 글에는 그림이 많아요. 그래서 그림 속 글자 838개가 화면에서 실제로 몇 px로 보이는지 전부 재 봤습니다.
+          </p>
+
+          <section class="widget" aria-labelledby="dots-title">
+            <div class="widget-head">
+              <p class="widget-kicker">직접 눌러보기</p>
+              <h3 id="dots-title">점 하나가 글자 하나예요</h3>
+              <p>글자 838개를 화면에 보이는 크기로 나눴습니다. 점이 작고 붉을수록 읽기 힘든 글자예요.</p>
+            </div>
+            <div class="widget-body dots" style="zoom: 1">
+              <div class="chips" role="group" aria-label="어느 화면에서 쟀는지">
+                <button class="chip" type="button" data-screen="pc" aria-pressed="true">PC로 볼 때</button>
+                <button class="chip" type="button" data-screen="phone" aria-pressed="false">휴대폰으로 볼 때</button>
+              </div>
+              <div class="dots-pair" aria-hidden="true">
+                <div>
+                  <p><b>예전</b> <span>10px 미만 <strong id="share-old">68%</strong></span></p>
+                  <svg viewBox="0 0 420 200" id="dots-old">
+                    <path class="lo" d="M5 5h410.02M5 15h410.02M5 25h410.02M5 35h410.02M5 45h410.02M5 55h410.02M5 65h410.02M5 75h410.02M5 85h410.02M5 95h410.02M5 105h410.02M5 115h410.02M5 125h410.02M5 135h240.02" /><path class="mid" d="M255 135h160.02M5 145h410.02M5 155h410.02M5 165h410.02M5 175h250.02" /><path class="hi" d="M265 175h150.02M5 185h410.02M5 195h390.02" />
+                  </svg>
+                </div>
+                <div>
+                  <p><b>지금</b> <span>10px 미만 <strong id="share-new">0%</strong></span></p>
+                  <svg viewBox="0 0 420 200" id="dots-new">
+                    <path class="lo" d="" /><path class="mid" d="" /><path class="hi" d="M5 5h410.02M5 15h410.02M5 25h410.02M5 35h410.02M5 45h410.02M5 55h410.02M5 65h410.02M5 75h410.02M5 85h410.02M5 95h410.02M5 105h410.02M5 115h410.02M5 125h410.02M5 135h410.02M5 145h410.02M5 155h410.02M5 165h410.02M5 175h410.02M5 185h410.02M5 195h390.02" />
+                  </svg>
+                </div>
+              </div>
+              <table>
+                <caption id="dots-cap" aria-live="polite">폭 1440px 화면에서 쟀어요</caption>
+                <thead>
+                  <tr><th scope="col">화면에 보이는 크기</th><th scope="col">예전</th><th scope="col">지금</th></tr>
+                </thead>
+                <tbody id="dots-rows">
+                  <tr><th scope="row"><i class="lo"></i>10px 미만</th><td>571개 <small>68%</small></td><td>0개</td></tr>
+                  <tr><th scope="row"><i class="mid"></i>10~12px</th><td>169개 <small>20%</small></td><td>0개</td></tr>
+                  <tr><th scope="row"><i class="hi"></i>12px 이상</th><td>98개 <small>12%</small></td><td>838개 <small>100%</small></td></tr>
+                  <tr><th scope="row">제일 작은 글자</th><td>7.8px</td><td>12.5px</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <p>
+            예전에는 <strong>68%가 10px도 안 됐어요.</strong> 제일 많은 크기는 8.7px이었고요. 본문 글자가 16px이었으니
+            그림 속 글자는 그 절반쯤이었던 거예요.
+            <a href="https://developer.chrome.com/docs/lighthouse/seo/font-size">구글 개발자 문서</a>에도 12px보다 작은
+            글자는 휴대폰에서 읽기 어려운 경우가 많다고 적혀 있습니다.
+          </p>
+          <p>그런데 코드에는 10px이라고 적혀 있어요. 1.3px은 어디로 갔을까요?</p>
+          <p>
+            범인은 그림 폭이에요. 그림은 폭 720px로 그렸는데, 화면에서 그림이 들어가는 칸은 627px이었습니다. 그림이 칸에
+            맞춰 통째로 줄어드니까 안에 있는 글자도 같이 줄어든 거예요.
+          </p>
+
+          <section class="widget" aria-labelledby="shrink-title">
+            <div class="widget-head">
+              <p class="widget-kicker">직접 밀어보기</p>
+              <h3 id="shrink-title">그림이 줄어들면 글자도 같이 줄어요</h3>
+              <p>폭 720px로 그린 그림이에요. 화면에 보이는 폭과 코드에 적은 글자 크기를 바꿔 보세요.</p>
+            </div>
+            <div class="widget-body" style="zoom: 1">
+              <div class="shrink-stage" aria-hidden="true">
+                <svg viewBox="0 0 720 200" id="shrink-fig">
+                  <rect x="44" y="34" width="168" height="112" rx="26" fill="#a9c8f8" />
+                  <g fill="none" stroke="#2d2a45" stroke-width="4" stroke-linecap="round"><path d="M113 66a21 21 0 0 1 30 0M120 74a11 11 0 0 1 16 0" /></g>
+                  <rect class="in" x="102" y="83" width="52" height="16" rx="8" />
+                  <text class="name" x="128" y="126">공유기</text>
+                  <text class="small" x="128" y="172">와이파이 신호를 보내요</text>
+                  <path class="wave" d="M228 90H312" />
+                  <rect x="328" y="22" width="64" height="124" rx="14" fill="#f5a868" />
+                  <path d="M328 63h64M328 105h64M360 22v41M346 63v42M374 63v42M360 105v41" stroke="#fff" stroke-width="3" opacity=".55" />
+                  <text class="small" x="360" y="172">벽을 지나면 신호가 약해져요</text>
+                  <path class="wave" d="M408 90H492" opacity=".4" />
+                  <rect x="508" y="34" width="168" height="112" rx="26" fill="#a5e0d5" />
+                  <rect class="in" x="566" y="58" width="52" height="34" rx="6" />
+                  <rect x="571" y="63" width="42" height="24" rx="3" fill="#a5e0d5" />
+                  <rect class="in" x="558" y="94" width="68" height="6" rx="3" />
+                  <text class="name" x="592" y="126">노트북</text>
+                  <text class="small" x="592" y="172">속도가 반 토막 나요</text>
+                </svg>
+              </div>
+              <p class="shrink-out">
+                <b id="shrink-px">8.7px</b> <span id="shrink-eq">10px × 627 ÷ 720</span>
+                <em id="shrink-grade">읽기 힘들어요</em>
+              </p>
+              <div class="shrink-ctrl">
+                <label>
+                  화면에 보이는 폭 <output id="shrink-w-out">627px</output>
+                  <input id="shrink-w" type="range" min="320" max="900" value="627" />
+                </label>
+                <label>
+                  코드에 적은 글자 크기 <output id="shrink-f-out">10px</output>
+                  <input id="shrink-f" type="range" min="8" max="16" step="0.2" value="10" />
+                </label>
+              </div>
+              <div class="chips" role="group" aria-label="미리 정해 둔 크기">
+                <button class="chip" type="button" data-w="627" data-f="10" aria-pressed="true">예전 PC</button>
+                <button class="chip" type="button" data-w="860" data-f="10.6" aria-pressed="false">지금 PC</button>
+                <button class="chip" type="button" data-w="326" data-f="10" aria-pressed="false">휴대폰에 딱 맞추면</button>
+              </div>
+            </div>
+          </section>
+
+          <p class="beat">그림 코드에 적은 10px은 화면의 10px이 아니에요.</p>
+          <p>
+            그래서 두 가지를 같이 고쳤어요. 그림을 본문보다 넓게 펼치고(627px에서 860px로), 10px 안팎이던 작은 글자를
+            10.6px로 조금 키웠습니다. 그랬더니 PC에서 제일 작은 글자가 7.8px에서 12.5px이 됐어요.
+          </p>
+          <p>
+            휴대폰은 솔직히 아직 아쉽습니다. 10px보다 작은 글자는 없앴지만 71%는 여전히 12px 아래예요. 큰 그림은 예전처럼
+            옆으로 밀어서 봐야 하고요.
+          </p>
+
+          <h2 id="s2"><span class="num">02</span>템플릿을 바꿔도 한 편만 예뻐져요</h2>
+          <p>
+            겉모습만 바꿀 거면 인기 있는 템플릿을 쓰는 게 제일 쉬워 보이죠? 그런데 이 블로그에서는 안 통합니다. 글 아홉 편
+            중에 템플릿을 따라가는 건 <strong>한 편뿐</strong>이거든요. 나머지 여덟 편은 그림과 눌러 보는 위젯을 넣으려고
+            페이지를 통째로 따로 만들었어요.
+          </p>
+          <p>그러니까 템플릿만 갈아 끼우면 첫 화면은 예뻐지는데, 글을 누르는 순간 예전 블로그로 돌아갑니다.</p>
+
+          <figure class="fig">
+            <div class="art">
+              <div class="nine" id="nine">
+                <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+                  <defs>
+                    <!-- 글 원본. 양쪽이 같은 것을 쓴다. -->
+                    <g id="src" fill="var(--line)">
+                      <rect width="34" height="4.500" rx="2.250" />
+                      <rect y="10" width="27" height="3.500" rx="1.750" />
+                      <rect y="18" width="34" height="3.500" rx="1.750" />
+                      <rect y="26" width="21" height="3.500" rx="1.750" />
+                      <rect y="34" width="31" height="3.500" rx="1.750" />
+                    </g>
+                    <symbol id="pg-old" viewBox="0 0 72 92">
+                      <rect width="72" height="92" rx="10" fill="var(--bg-elevated)" />
+                      <use href="#src" x="19" y="27" />
+                    </symbol>
+                    <symbol id="pg-new" viewBox="0 0 72 92">
+                      <rect width="72" height="92" rx="10" fill="var(--bg-elevated)" />
+                      <rect width="72" height="92" rx="10" fill="var(--c)" opacity="0.26" />
+                      <rect x="6" y="6" width="60" height="28" rx="6" fill="var(--c)" />
+                      <circle cx="20" cy="20" r="6" fill="#fff" opacity="0.85" />
+                      <rect x="31" y="15" width="25" height="4" rx="2" fill="#fff" opacity="0.85" />
+                      <rect x="31" y="22.500" width="16" height="4" rx="2" fill="#fff" opacity="0.85" />
+                      <g fill="var(--c)">
+                        <rect x="7" y="46" width="9" height="3.500" rx="1.750" />
+                        <rect x="7" y="54" width="9" height="3.500" rx="1.750" />
+                        <rect x="7" y="62" width="9" height="3.500" rx="1.750" />
+                      </g>
+                      <rect x="21" y="39" width="45" height="47" rx="6" fill="var(--bg-elevated)" />
+                      <use href="#src" x="26.500" y="44" />
+                    </symbol>
+                  </defs>
+                </svg>
+                <div>
+                  <p>템플릿만 바꾸면 <b>아홉 편 중 한 편</b></p>
+                  <div class="pages" aria-hidden="true">
+                    <span><svg viewBox="0 0 72 92"><use href="#pg-old" /></svg></span>
+                    <span><svg viewBox="0 0 72 92"><use href="#pg-old" /></svg></span>
+                    <span><svg viewBox="0 0 72 92"><use href="#pg-old" /></svg></span>
+                    <span><svg viewBox="0 0 72 92"><use href="#pg-old" /></svg></span>
+                    <span><svg viewBox="0 0 72 92"><use href="#pg-old" /></svg></span>
+                    <span><svg viewBox="0 0 72 92"><use href="#pg-old" /></svg></span>
+                    <span><svg viewBox="0 0 72 92"><use href="#pg-old" /></svg></span>
+                    <span><svg viewBox="0 0 72 92"><use href="#pg-old" /></svg></span>
+                    <span style="--c: var(--blog)"><svg viewBox="0 0 72 92"><use href="#pg-new" /></svg></span>
+                  </div>
+                </div>
+                <div>
+                  <p>빌드할 때 틀을 입히면 <b>아홉 편 모두</b></p>
+                  <div class="pages" aria-hidden="true">
+                    <span style="--c: var(--ai); --i: 0"><svg viewBox="0 0 72 92"><use href="#pg-old" /></svg><svg class="new" viewBox="0 0 72 92"><use href="#pg-new" /></svg></span>
+                    <span style="--c: var(--ai); --i: 1"><svg viewBox="0 0 72 92"><use href="#pg-old" /></svg><svg class="new" viewBox="0 0 72 92"><use href="#pg-new" /></svg></span>
+                    <span style="--c: var(--ai); --i: 2"><svg viewBox="0 0 72 92"><use href="#pg-old" /></svg><svg class="new" viewBox="0 0 72 92"><use href="#pg-new" /></svg></span>
+                    <span style="--c: var(--ai); --i: 3"><svg viewBox="0 0 72 92"><use href="#pg-old" /></svg><svg class="new" viewBox="0 0 72 92"><use href="#pg-new" /></svg></span>
+                    <span style="--c: var(--ai); --i: 4"><svg viewBox="0 0 72 92"><use href="#pg-old" /></svg><svg class="new" viewBox="0 0 72 92"><use href="#pg-new" /></svg></span>
+                    <span style="--c: var(--network); --i: 5"><svg viewBox="0 0 72 92"><use href="#pg-old" /></svg><svg class="new" viewBox="0 0 72 92"><use href="#pg-new" /></svg></span>
+                    <span style="--c: var(--network); --i: 6"><svg viewBox="0 0 72 92"><use href="#pg-old" /></svg><svg class="new" viewBox="0 0 72 92"><use href="#pg-new" /></svg></span>
+                    <span style="--c: var(--backend); --i: 7"><svg viewBox="0 0 72 92"><use href="#pg-old" /></svg><svg class="new" viewBox="0 0 72 92"><use href="#pg-new" /></svg></span>
+                    <span style="--c: var(--blog); --i: 8"><svg viewBox="0 0 72 92"><use href="#pg-old" /></svg><svg class="new" viewBox="0 0 72 92"><use href="#pg-new" /></svg></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <figcaption>회색 줄이 글 원본, 색이 있는 부분이 새 틀이에요. 원본은 양쪽이 똑같습니다.</figcaption>
+          </figure>
+
+          <p>
+            그렇다고 여덟 편을 다시 쓰면 잘 돌아가는 위젯까지 건드리게 돼요. 그래서 글 원본은 그대로 두고, 블로그를
+            빌드할 때마다(원본을 실제 페이지로 만들 때마다) 메뉴와 표지, 목차가 들어 있는
+            <strong>새 틀을 입혔습니다.</strong>
+          </p>
+          <p class="beat">글은 그대로, 틀만 새로.</p>
+          <p>
+            예뻐졌는데 고장 나면 소용없으니까, 위젯 16개를 예전 페이지와 나란히 놓고 149번 눌러 비교했어요. 결과가 달라진
+            건 하나도 없었습니다.
+          </p>
+
+          <h2 id="s3"><span class="num">03</span>읽기 편하게 바꾼 것들</h2>
+          <p>글 화면도 달라졌어요. 이것도 밀어 보세요.</p>
+
+          <figure class="fig">
+            <div class="ba">
+              <picture>
+                <source media="(max-width: 40rem)" srcset="/notes/blog-redesign/post-after-m.webp" width="780" height="1240" />
+                <img src="/notes/blog-redesign/post-after.webp" width="1800" height="1125" loading="lazy" alt="지금 글 화면. 제목 옆에 표지 그림이 있고, 왼쪽에는 목차, 가운데에는 색을 깐 요약이 있다." />
+              </picture>
+              <span class="ba-tag">지금</span>
+              <div class="ba-old">
+                <picture>
+                  <source media="(max-width: 40rem)" srcset="/notes/blog-redesign/post-before-m.webp" width="780" height="1240" />
+                  <img src="/notes/blog-redesign/post-before.webp" width="1800" height="1125" loading="lazy" alt="예전 글 화면. 흰 바탕에 제목, 도입 글, 요약 상자가 좁은 폭으로 이어진다." />
+                </picture>
+                <span class="ba-tag">예전</span>
+              </div>
+              <span class="ba-line"></span>
+              <input type="range" min="0" max="100" value="50" aria-label="예전 글 화면이 보이는 폭(%)" />
+            </div>
+            <figcaption>AI 비서 넷을 비교한 글이에요. 글은 그대로고 화면만 달라졌습니다.</figcaption>
+          </figure>
+
+          <ul>
+            <li>
+              <strong>목차가 따라와요.</strong> 지금 어디를 읽고 있는지 왼쪽에 표시됩니다(휴대폰에서는 본문 위에 접혀
+              있어요).
+            </li>
+            <li><strong>본문 글자를 키웠어요.</strong> PC 기준으로 16px에서 18px로요.</li>
+            <li>
+              <strong>글마다 표지 그림과 주제 색이 생겼어요.</strong> AI는 초록, 네트워크는 보라, 백엔드는 분홍, 블로그는
+              노랑이에요.
+            </li>
+          </ul>
+          <p>
+            대신 조금 무거워졌습니다. 한글 글꼴(Pretendard)을 새로 넣어서, 처음 들어온 분은 페이지에 따라 380~620KB를 더
+            받아요.
+          </p>
+
+          <h2 id="s4"><span class="num">04</span>읽기 편한지는 재 보면 나와요</h2>
+          <p>
+            읽기 편한지는 취향 문제 같지만, 글자가 화면에서 몇 px로 보이는지는 재 보면 바로 나옵니다. 코드에 적힌 숫자
+            말고 화면에 보이는 숫자로요.
+          </p>
+          <p>
+            그림이 들어간 글을 쓰고 계시다면 휴대폰으로 한번 열어 보세요. 그림 속 글자를 읽으려고 화면을 확대하게
+            된다면, 아마 같은 문제일 거예요.
+          </p>
+          <p>새 디자인에서 읽기 불편한 곳이 보이면 댓글로 알려 주세요.</p>
+
+          <details class="dev-note">
+            <summary>개발자용: 글자 크기 재는 코드</summary>
+            <p>
+              브라우저 개발자 도구 콘솔에 붙여 넣으면, SVG 그림 속에서 제일 작은 글자가 몇 px로 보이는지 나옵니다.
+            </p>
+          <pre><code>const px = [...document.querySelectorAll('svg text')]
+  .filter((t) =&gt; t.getClientRects().length) <span class="c">// 화면에 보이는 것만</span>
+  .map((t) =&gt; {
+    const m = t.getScreenCTM();
+    return parseFloat(getComputedStyle(t).fontSize) * Math.hypot(m.a, m.b);
+  })
+  .sort((a, b) =&gt; a - b);
+console.log(`글자 ${px.length}개, 제일 작은 건 ${px[0]?.toFixed(1)}px`);</code></pre>
+            <p>지금 이 페이지에서 돌리면 8.7px이 나와요. 폭을 바꿔 보는 위젯이 일부러 작게 보여 주고 있어서 그렇습니다.</p>
+          </details>
+          <details class="dev-note">
+            <summary>개발자용: 스타일 충돌 막는 법</summary>
+            <p>
+              글마다 들고 있던 스타일이 900~1,300줄씩이라 새 스타일과 부딪힙니다. 그래서
+              <code class="inline">@layer</code>로 아래층을 하나 만들어 글 쪽 스타일을 통째로 넣었어요.
+            </p>
+          <pre><code><span class="c">/* 글이 들고 있던 스타일은 전부 아래층으로 */</span>
+@layer note {
+  .beat { font-size: 1.18rem; border-left: 3px solid; }
+}
+
+<span class="c">/* 층 밖에 있는 새 스타일이 이긴다 */</span>
+.beat { font-size: 1.5rem; border: 0; }</code></pre>
+            <p>
+              이러면 선택자가 얼마나 복잡하든 새 스타일이 이기고, 새 스타일에 안 적은 속성은 글에 있던 값이 그대로
+              남아요(<code class="inline">!important</code>만 예외예요).
+            </p>
+          </details>
+
+          <div class="aside">
+            <strong>이 글의 기준</strong><br />
+            그림이 있는 글 여덟 편을 2026년 12월 24일에 쟀습니다. PC는 폭 1440px, 휴대폰은 폭 390px 화면이에요.
+          </div>
+        </div>
+
+        <!-- ============================================================
+             댓글 · 리액션 (giscus) — 글 하단, 푸터 위
+             ============================================================ -->
+        <section class="talk" id="talk">
+          <h2 class="talk-title">이 글, 어땠나요?</h2>
+          <p class="talk-sub">
+            궁금한 점이나 틀린 부분은 GitHub 계정으로 남겨 주세요. 리액션만 눌러도 좋아요.
+          </p>
+          <div class="talk-box" id="giscus-box"></div>
+        </section>
+
+        <script>
+          /* giscus — GitHub Discussions 댓글·리액션.
+             사이트 테마(localStorage 'theme')에 맞춰 처음부터 다크/라이트로 열고,
+             위 테마 토글을 누르면 postMessage 로 iframe 도 같이 따라간다. */
+          (function () {
+            var box = document.getElementById('giscus-box');
+            if (!box) return;
+            var root = document.documentElement;
+
+            function theme() {
+              return root.dataset.theme === 'dark' ? 'dark' : 'light';
+            }
+            function sync() {
+              var frame = box.querySelector('iframe.giscus-frame');
+              if (frame && frame.contentWindow) {
+                frame.contentWindow.postMessage(
+                  { giscus: { setConfig: { theme: theme() } } },
+                  'https://giscus.app'
+                );
+              }
+            }
+
+            var script = document.createElement('script');
+            script.src = 'https://giscus.app/client.js';
+            script.async = true;
+            script.crossOrigin = 'anonymous';
+            var attrs = {
+              'data-repo': 'ggebi/ggebi.github.io',
+              'data-repo-id': 'R_kgDOVyGKfw',
+              'data-category': 'Announcements',
+              'data-category-id': 'DIC_kwDOVyGKf84DM67K',
+              'data-mapping': 'pathname',
+              'data-strict': '0',
+              'data-reactions-enabled': '1',
+              'data-emit-metadata': '0',
+              'data-input-position': 'top',
+              'data-lang': 'ko',
+              'data-loading': 'lazy',
+              'data-theme': theme()
+            };
+            for (var key in attrs) script.setAttribute(key, attrs[key]);
+            box.appendChild(script);
+
+            var toggle = document.getElementById('theme-toggle');
+            if (toggle) toggle.addEventListener('click', function () { setTimeout(sync, 40); });
+
+            if (window.MutationObserver) {
+              var observer = new MutationObserver(function () {
+                var frame = box.querySelector('iframe.giscus-frame');
+                if (!frame) return;
+                observer.disconnect();
+                frame.addEventListener('load', function () { setTimeout(sync, 120); });
+              });
+              observer.observe(box, { childList: true });
+            }
+          })();
+        </script>
+      </article>
+    </main>
+
+    <footer class="foot"></footer>
+
+    <script>
+      (function () {
+        'use strict';
+
+        var root = document.documentElement;
+        var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+        /* ---------------- 테마 ---------------- */
+        var toggle = document.getElementById('theme-toggle');
+        function paintToggle() {
+          var dark = root.dataset.theme === 'dark';
+          toggle.setAttribute('aria-label', dark ? '라이트 모드로 전환' : '다크 모드로 전환');
+        }
+        paintToggle();
+        toggle.addEventListener('click', function () {
+          var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+          root.dataset.theme = next;
+          try {
+            localStorage.setItem('theme', next);
+          } catch (e) {}
+          paintToggle();
+        });
+
+        /* ---------------- 읽기 진행률 ---------------- */
+        var bar = document.getElementById('progress-bar');
+        function onScroll() {
+          var max = root.scrollHeight - root.clientHeight;
+          var p = max > 0 ? (root.scrollTop || 0) / max : 0;
+          bar.style.width = Math.min(100, Math.max(0, p * 100)).toFixed(2) + '%';
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
+        onScroll();
+
+        /* ---------------- 전후 비교 ----------------
+           키보드는 range 가 맡고, 마우스와 손가락은 그림 어디를 잡아도 움직이게 직접 받는다. */
+        document.querySelectorAll('.ba').forEach(function (box) {
+          var input = box.querySelector('input');
+          function show(value) {
+            box.style.setProperty('--x', value + '%');
+          }
+          function follow(e) {
+            var r = box.getBoundingClientRect();
+            input.value = ((e.clientX - r.left) / r.width) * 100;
+            show(input.value);
+          }
+          input.addEventListener('input', function () {
+            show(input.value);
+          });
+          var from = 0;
+          var dragging = false;
+          box.addEventListener('pointerdown', function (e) {
+            if (e.button) return;
+            box.setPointerCapture(e.pointerId);
+            from = e.clientX;
+            dragging = e.pointerType === 'mouse';
+            if (dragging) follow(e);
+          });
+          box.addEventListener('pointermove', function (e) {
+            if (!box.hasPointerCapture(e.pointerId)) return;
+            // 손가락은 세로로 넘기는 중일 수 있어서, 옆으로 움직인 게 분명할 때부터 따라간다.
+            if (Math.abs(e.clientX - from) > 8) dragging = true;
+            if (dragging) follow(e);
+          });
+          box.addEventListener('click', follow);
+        });
+
+        /* ---------------- 그림: 틀 입히기 ---------------- */
+        var nine = document.getElementById('nine');
+        if ('IntersectionObserver' in window && !calm.matches) {
+          nine.classList.add('wait');
+          new IntersectionObserver(
+            function (entries, observer) {
+              if (!entries[0].isIntersecting) return;
+              nine.classList.replace('wait', 'play');
+              observer.disconnect();
+            },
+            { threshold: 0.45 }
+          ).observe(nine);
+        }
+
+        /* ---------------- 위젯 1: 글자 838개 ---------------- */
+        var TOTAL = 838;
+        var COLS = 42;
+        // [10px 미만, 10~12px, 12px 이상], 제일 작은 글자
+        var SCREENS = {
+          pc: { width: 1440, old: [571, 169, 98], now: [0, 0, 838], min: ['7.8px', '12.5px'] },
+          phone: { width: 390, old: [655, 142, 41], now: [0, 597, 241], min: ['7.1px', '10.5px'] }
+        };
+        var charts = {
+          old: document.querySelectorAll('#dots-old path'),
+          now: document.querySelectorAll('#dots-new path')
+        };
+        var rows = document.getElementById('dots-rows').rows;
+        var screens = document.querySelectorAll('[data-screen]');
+        var shown = { old: SCREENS.pc.old, now: SCREENS.pc.now };
+        var frame = 0;
+
+        /* from 번째부터 count 개. 줄마다 선 하나를 긋고, 점선 간격으로 점을 찍는다. */
+        function dots(from, count) {
+          var d = '';
+          for (var i = from; i < from + count; ) {
+            var col = i % COLS;
+            var n = Math.min(COLS - col, from + count - i);
+            d += 'M' + (col * 10 + 5) + ' ' + (Math.floor(i / COLS) * 10 + 5) + 'h' + ((n - 1) * 10 + 0.02);
+            i += n;
+          }
+          return d;
+        }
+        function drawDots(side, counts) {
+          shown[side] = counts;
+          var a = Math.round(counts[0]);
+          var b = Math.round(counts[0] + counts[1]);
+          charts[side][0].setAttribute('d', dots(0, a));
+          charts[side][1].setAttribute('d', dots(a, b - a));
+          charts[side][2].setAttribute('d', dots(b, TOTAL - b));
+        }
+        function percent(n) {
+          return Math.round((n / TOTAL) * 100) + '%';
+        }
+        function cell(n) {
+          return n + '개' + (n ? ' <small>' + percent(n) + '</small>' : '');
+        }
+        function pickScreen(name) {
+          var to = SCREENS[name];
+          var from = { old: shown.old, now: shown.now };
+          screens.forEach(function (b) {
+            b.setAttribute('aria-pressed', String(b.dataset.screen === name));
+          });
+          document.getElementById('share-old').textContent = percent(to.old[0]);
+          document.getElementById('share-new').textContent = percent(to.now[0]);
+          document.getElementById('dots-cap').textContent = '폭 ' + to.width + 'px 화면에서 쟀어요';
+          for (var i = 0; i < 3; i++) {
+            rows[i].cells[1].innerHTML = cell(to.old[i]);
+            rows[i].cells[2].innerHTML = cell(to.now[i]);
+          }
+          rows[3].cells[1].textContent = to.min[0];
+          rows[3].cells[2].textContent = to.min[1];
+
+          var start = performance.now();
+          cancelAnimationFrame(frame);
+          (function step(now) {
+            var t = calm.matches ? 1 : Math.min(1, Math.max(0, (now - start) / 500));
+            var k = 1 - Math.pow(1 - t, 3);
+            ['old', 'now'].forEach(function (side) {
+              drawDots(
+                side,
+                to[side].map(function (n, i) {
+                  return from[side][i] + (n - from[side][i]) * k;
+                })
+              );
+            });
+            if (t < 1) frame = requestAnimationFrame(step);
+          })(start);
+        }
+        screens.forEach(function (b) {
+          b.addEventListener('click', function () {
+            pickScreen(b.dataset.screen);
+          });
+        });
+
+        /* ---------------- 위젯 2: 폭이 줄면 글자도 준다 ---------------- */
+        var DRAWN = 720;
+        var figure = document.getElementById('shrink-fig');
+        var width = document.getElementById('shrink-w');
+        var font = document.getElementById('shrink-f');
+        var presets = document.querySelectorAll('[data-w]');
+        var grade = document.getElementById('shrink-grade');
+
+        function fill(input) {
+          input.style.setProperty('--p', ((input.value - input.min) / (input.max - input.min)) * 100 + '%');
+        }
+        function paintShrink() {
+          var w = Number(width.value);
+          var f = Number(font.value);
+          var px = (f * w) / DRAWN;
+          var level = px < 10 ? 'bad' : px < 12 ? 'warn' : 'ok';
+          figure.style.width = w + 'px';
+          figure.style.setProperty('--fs', f + 'px');
+          document.getElementById('shrink-w-out').textContent = w + 'px';
+          document.getElementById('shrink-f-out').textContent = f + 'px';
+          document.getElementById('shrink-px').textContent = px.toFixed(1) + 'px';
+          document.getElementById('shrink-eq').textContent = f + 'px × ' + w + ' ÷ ' + DRAWN;
+          grade.textContent = { bad: '읽기 힘들어요', warn: '읽을 수는 있어요', ok: '편하게 읽혀요' }[level];
+          grade.dataset.grade = level;
+          width.setAttribute('aria-valuetext', w + 'px, 화면에서는 ' + px.toFixed(1) + 'px');
+          font.setAttribute('aria-valuetext', f + 'px, 화면에서는 ' + px.toFixed(1) + 'px');
+          fill(width);
+          fill(font);
+          presets.forEach(function (b) {
+            b.setAttribute('aria-pressed', String(Number(b.dataset.w) === w && Number(b.dataset.f) === f));
+          });
+        }
+        width.addEventListener('input', paintShrink);
+        font.addEventListener('input', paintShrink);
+        presets.forEach(function (b) {
+          b.addEventListener('click', function () {
+            width.value = b.dataset.w;
+            font.value = b.dataset.f;
+            paintShrink();
+          });
+        });
+        paintShrink();
+      })();
+    </script>
+  </body>
+</html>
