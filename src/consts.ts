@@ -1,7 +1,7 @@
 export const SITE_TITLE = 'ggebi';
 export const SITE_TAGLINE = 'engineering notes';
 export const SITE_DESCRIPTION =
-  '소프트웨어를 만들며 배운 것들을 적어 두는 곳. 백엔드, 인프라, 도구, 그리고 그 사이의 이야기.';
+  'AI 비서를 써 본 이야기부터 집 네트워크와 백엔드까지, 직접 해 보고 배운 것을 그림과 함께 정리합니다.';
 export const SITE_URL = 'https://ggebi.github.io';
 export const SITE_LANG = 'ko';
 export const AUTHOR = 'ggebi';
